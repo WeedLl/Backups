@@ -16,8 +16,12 @@ binds {
     Mod+Shift+V                         hotkey-overlay-title="Clipboard: noctalia clipboard" { spawn-sh "noctalia msg panel-toggle clipboard"; }
     Mod+Shift+Return                    hotkey-overlay-title="Open Wallpaper Selector: noctalia wallpaper toggle" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
     Mod+S                               hotkey-overlay-title="Open Control Center: noctalia controlCenter" { spawn-sh "noctalia msg panel-toggle control-center"; }
-    Mod+N                               hotkey-overlay-title="Notifications: noctalia control center" { spawn-sh "noctalia msg panel-toggle control-center notifications"; }
-    Mod+Shift+N                         hotkey-overlay-title="Toggle DND: noctalia" { spawn-sh "noctalia msg notification-dnd-toggle"; }
+    Mod+Shift+A                         hotkey-overlay-title="Sound: noctalia control center audio" { spawn-sh "noctalia msg panel-toggle control-center audio"; }
+    Mod+Shift+M                         hotkey-overlay-title="System Monitor: noctalia control center system" { spawn-sh "noctalia msg panel-toggle control-center system"; }
+    Mod+Shift+W                         hotkey-overlay-title="Wi-Fi: noctalia control center network" { spawn-sh "noctalia msg panel-toggle control-center network"; }
+    Mod+Shift+B                         hotkey-overlay-title="Bluetooth: noctalia control center bluetooth" { spawn-sh "noctalia msg panel-toggle control-center bluetooth"; }
+    Mod+Shift+N                         hotkey-overlay-title="Notifications: noctalia control center" { spawn-sh "noctalia msg panel-toggle control-center notifications"; }
+    Mod+ALT+N                           hotkey-overlay-title="Toggle DND: noctalia" { spawn-sh "noctalia msg notification-dnd-toggle"; }
     Mod+Shift+S                         hotkey-overlay-title="Open Settings: noctalia settings" { spawn-sh "noctalia msg settings-toggle"; }
     Mod+Space                           hotkey-overlay-title="Open App Launcher: noctalia launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+F1                              hotkey-overlay-title="Keybind Cheatsheet: noctalia keybind-cheatsheet" { spawn-sh "noctalia msg panel-toggle kenn/keybind-cheatsheet:cheatsheet"; }
@@ -34,6 +38,12 @@ binds {
     XF86AudioRaiseVolume                allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
     XF86AudioLowerVolume                allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
     XF86AudioMute                       allow-when-locked=true { spawn-sh "noctalia msg volume-mute"; }
+    F5                                  allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    F6                                  allow-when-locked=true { spawn-sh "noctalia msg media previous"; }
+    F7                                  allow-when-locked=true { spawn-sh "noctalia msg media next"; }
+    F8                                  allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
+    F9                                  allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
+    F10                                 allow-when-locked=true { spawn-sh "noctalia msg volume-mute"; }
     XF86AudioMicMute                    allow-when-locked=true { spawn-sh "noctalia msg mic-mute"; }
     XF86AudioNext                       allow-when-locked=true { spawn-sh "noctalia msg media next"; }
     XF86AudioPrev                       allow-when-locked=true { spawn-sh "noctalia msg media previous"; }
