@@ -11,9 +11,9 @@ created: 2026-11-21
 > [!abstract] TL;DR
 > Переезжаем не «с мака на линукс» вообще, а переносим конкретные привычки и конфиги в CachyOS + niri + Noctalia, попутно вычищая macOS-специфику.
 > Приоритет решений: сначала родной инструмент CachyOS/Arch, потом общелинуксовый, и только если это дёшево — ветка совместимости с macOS.
-> Текущее состояние (2026-11-27): DSH восстановлен, плагины проверены; niri с автологином SDDM и локскрином Noctalia, монитор на 100 Гц; kitty/alacritty, nvim и mimeapps/XDG настроены; добавлен `syspy` для системных python-утилит; репозиторий на ветках `macos` и `linux`, обе запушены в `Backups`.
+> Текущее состояние (2026-11-27): DSH восстановлен, плагины проверены; niri с автологином SDDM и локскрином Noctalia, монитор на 100 Гц; kitty/alacritty, nvim и mimeapps/XDG настроены; добавлен `syspy` для системных python-утилит; конфиг Noctalia вычищен до curated `config.toml` + `settings.toml`; репозиторий на ветках `macos` и `linux`, обе запушены в `Backups`.
 > В конце файла — «Что уже сделано» и «Нюансы и грабли»; следующая сессия должна начинать с них.
-> Актуален на коммит, в котором лежит эта строка (2026-11-27). Предыдущая актуализация — `8530cd1` (2026-11-22); с коммита `876c9cc` (2026-11-25) журнал отставал, записи за 23–27 ноября дописаны задним числом.
+> Актуален на 2026-11-29. Предыдущие актуализации: 2026-11-27 (коммит с `syspy`) и `8530cd1` (2026-11-22); с `876c9cc` (2026-11-25) журнал отставал, записи за 23–29 ноября дописаны задним числом.
 
 ## Содержание
 - [[#Цель и принципы]]
@@ -151,7 +151,7 @@ created: 2026-11-21
 | alacritty | `~/.config/alacritty/` | Визуально и по общим клавишам выровнен под kitty: padding 3, 130x40, opacity убран, `Ctrl+Shift+PageUp/Down`, `Ctrl+Shift+=/-/0`, `Ctrl+Shift+N/Q`; шрифты сохранены. Вкладок/сплитов нет — через tmux |
 | kitty | `~/.config/kitty/` | Vim-first: `hjkl` фокус, `Alt+hjkl` перемещение, стрелки — ресайз; вкладки `,/.`, перенос `Alt+,/.`; W — вкладка, Q — окно; `kitty_grab` установлен |
 | niri | `~/.config/niri/` | Установлен, сессия работает; конфиг в бэкапе (`.config/niri/`), `niri validate` перед изменениями |
-| Noctalia | `~/.config/noctalia/` | Установлена; конфиг в бэкапе; `full_config.toml` перекрывает `config.toml` (нюанс 46) |
+| Noctalia | `~/.config/noctalia/`, `~/.local/state/noctalia/` | Установлена; в бэкапе только curated `config.toml` и `settings.toml`; дампы и секреты — вне (нюансы 46, 51) |
 | AeroSpace | `.config/aerospace/aerospace.toml` | Удалён как лишний: niri заменяет его, конфиг не переносится |
 | btop | `~/.config/btop/btop.conf` | Тема переведена на `/usr/share/btop/themes/gruvbox_dark.theme`; live и repo синхронны |
 | tmux | `~/.config/tmux/tmux.conf` | `default-terminal tmux-256color`, `set-clipboard on`; `stty -ixon` в `.zshrc`; tmux пока не установлен |
@@ -389,7 +389,7 @@ git status
 
 ## Напоминалка: клавиши
 
-> Текущее: `Mod` = Super; cheatsheet — `Mod+F1`; launcher — `Mod+Space`; `Mod+N` — уведомления; `Mod+Shift+N` — DND; `Mod+Return` — kitty; `Mod+B` — Zen; `Mod+Shift+V` — буфер Noctalia; focus — `Mod+hjkl`; move — `Mod+Shift+hjkl`; resize — `Mod+Ctrl+hjkl`; workspace — `Mod+Alt+J/K`; floating move — `Mod+Ctrl+Alt+hjkl`; floating resize — `Mod+Ctrl+Alt+Shift+hjkl`; floating/tiling focus — `Mod+V`; screenshot area/screen/window — `Mod+Print`, `Mod+Shift+Print`, `Mod+Ctrl+Print`; CapsLock = Ctrl; раскладка — Alt+Shift; gaps 8, radius 10, opacity 0.94.
+> Текущее: `Mod` = Super; cheatsheet — `Mod+F1`; launcher — `Mod+Space`; `Mod+Shift+N` — уведомления; `Mod+Alt+N` — DND; `Mod+Return` — kitty; `Mod+B` — Zen; `Mod+Shift+V` — буфер Noctalia; `Mod+S` — control center; `Mod+Shift+A/M/W/B` — звук, система, Wi-Fi, Bluetooth; `F5`/`F6`/`F7` — play-pause/назад/вперёд; `F8`/`F9`/`F10` — громкость −/+/mute; focus — `Mod+hjkl`; move — `Mod+Shift+hjkl`; resize — `Mod+Ctrl+hjkl`; workspace — `Mod+Alt+J/K`; floating move — `Mod+Ctrl+Alt+hjkl`; floating resize — `Mod+Ctrl+Alt+Shift+hjkl`; floating/tiling focus — `Mod+V`; screenshot area/screen/window — `Mod+Print`, `Mod+Shift+Print`, `Mod+Ctrl+Print`; CapsLock = Ctrl; раскладка — Alt+Shift; gaps 8, radius 10, opacity 0.94.
 
 
 > [!note] Цель
@@ -491,6 +491,14 @@ git status
 - **Монитор 100 Гц.** `cfg/display.kdl`: `output "HDMI-A-1"` с режимом `1920x1080@100.000` (было 60). Блок машинный — на другой машине сверить `niri msg outputs`.
 - **`syspy` и справки функций.** Добавлена `~/.zsh_MyFunctions/syspy.zsh`: запускает системные python-скрипты через `/usr/bin/python3` в обход venv. В `-h` для `backup_mySysFile`/`unload_mySysFile`/`diff_mySysFile` отмечены машинные настройки niri и noctalia-state и уточнён порядок слияния `*.toml` Noctalia. Вошло в коммит вместе с этой записью.
 
+- **Noctalia: конфиг-каталог вычищен.** Из `~/.config/noctalia/` убраны дампы `full_config.toml`, `full_config_1.toml`, `noctalia-config_1.toml`: Noctalia грузит любой `*.toml` из этого каталога как активный слой, и они перекрывали curated-конфиг. Оставлен один `config.toml` (952 Б): `shell.polkit_agent`, `shell.font_family`, `theme.builtin`; последние два убраны из `settings.toml`, чтобы конфиг реально применялся. Проверено: эффективные значения не изменились, merged-экспорт сократился с 836 до 133 строк (18.9 → 3 КБ).
+- **Noctalia: бэкап и секреты.** `backup_mySysFile noctalia noctalia-state` кладёт в репозиторий только `config.toml` и `settings.toml`; устаревший `full_config.toml` удалён из дерева (остаётся в истории git). `storage.key`, `notification_history.enc` и `clipboard/` не копируются — это секрет и зашифрованные данные. GUI-экспорт (`my_files/noctalia-config.toml`, 133 строки) — снапшот, в `.config` его не кладём.
+- **Справки функций про Noctalia.** В `-h` у `backup_mySysFile`/`unload_mySysFile`/`diff_mySysFile` описаны три файла: `config.toml` (ручной переносимый слой, грузится первым), `settings.toml` (настройки GUI, грузится последним и перекрывает конфиг) и `noctalia-config.toml` (GUI-снимок в `my_files/`, активным конфигом не является); `storage.key` — секрет и не копируется. В сам снимок `my_files/noctalia-config.toml` добавлена шапка-комментарий с теми же пояснениями.
+
+- **Панели Noctalia на клавишах.** Все панели и вкладки — на слое `Mod+Shift`: `A` — звук, `M` — мониторинг системы, `W` — Wi-Fi, `B` — Bluetooth, `N` — уведомления (`panel-toggle control-center audio/system/network/bluetooth/notifications`); там же `V` — буфер, `Q` — сессия, `Return` — обои, `S` — настройки. Уведомления переехали с `Mod+N` на `Mod+Shift+N`, а DND — на `Mod+Alt+N`, чтобы слой был единым. `F5`/`F6`/`F7` — play-pause/назад/вперёд, `F8`/`F9`/`F10` — громкость −/+/mute (`allow-when-locked`), в дополнение к `XF86Audio*`.
+
+- **Карта клавиш обновлена.** `my_files/keymaps/01-wm-shell.png`: `Mod+Shift+N` — уведомления, `Mod+Alt+N` — DND; добавлены блоки «F-клавиши» (`F5`–`F10`: play-pause, назад, вперёд, громкость −/+/mute) и «Панели Noctalia» (`Mod+Shift+A/M/W/B`). Стиль, палитра и шрифты прежние, существующие блоки не сдвигались; полотно выросло 3006 → 3200 px, футер — «блоков: 8 · сочетаний: 124».
+
 ## Нюансы и грабли
 
 1. **Установленные копии плагина — hardlink'и на исходник.** После `npm run build` новый `lib/notify.js` появился и в `~/.dsh/profiles/*/node_modules/dsh-session-alerts/lib/`, но запущенный TUI держит старый модуль в памяти. Нужен перезапуск, а не только пересборка.
@@ -559,4 +567,6 @@ git status
 49. **Столы на буквах в niri.** Именованные столы (`workspace "O" { }`) постоянные, встают левее цифровых и сдвигают позиции: `Mod+1` начинает вести в первый именованный. Эксперимент с O/D на этой машине откатили — цифровые столы остались как были.
 
 50. **Локаль и разбор вывода внешних команд.** `diff -rq` (как и другие coreutils/git) печатает сообщения на языке локали: при `LANG=ru_RU.UTF-8` вместо `Only in ...` приходит «Только в ...», и разбор по английским шаблонам молча не срабатывает. Так было в `diff_mySysFile` во всех трёх ветках: обычный режим терял детали, а режим `diff` печатал «различий не найдено». Правило: либо `LC_ALL=C` перед командой, либо решение по коду возврата, а не по тексту. Исправлено в `linux` (`c5fc63d`), `macos` (`7b68a7a`) и `min` (`1a6638e`). Остальные функции проверены: `vault_merge` использует `cmp -s` (код возврата), `dsh_backup` берёт только числовые поля, `gdbranch` — имена ref'ов, `backup`/`unload`/`y`/`syspy` текст не парсят.
+
+51. **Noctalia: что из state бэкапить.** В `~/.local/state/noctalia/` (50 МБ) нужен один файл — `settings.toml` (настройки GUI). `state.toml` — UI-состояние (annotate, панель обоев, миграции); `storage.key` — секрет для `notification_history.enc` и `clipboard/` (без него не расшифровать); `plugins/` и `plugin-cache/` — 49 МБ кэша и материализованных плагинов; `community-*` качается заново; `usage_counts`/`screen_time`/`recently_used` — статистика. Итоговый набор бэкапа: `config.toml` + `settings.toml`, ключ — отдельно и не в git.
 

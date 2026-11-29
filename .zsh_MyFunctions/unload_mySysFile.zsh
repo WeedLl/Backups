@@ -25,8 +25,8 @@ unload_mySysFile — восстановить конфиги из бэкапа
   tmux          - .config/tmux/tmux.conf
   treemd        - .config/treemd/config.toml
   niri          - .config/niri/ (в cfg/display.kdl — машинные output/mode/scale)
-  noctalia      - .config/noctalia/ (все *.toml сливаются по алфавиту; full_config перекрывает config.toml)
-  noctalia-state - .local/state/noctalia/settings.toml (настройки GUI, перекрывают .config/noctalia)
+  noctalia      - .config/noctalia/config.toml (ручной переносимый слой; остальные *.toml в каталоге — активные слои)
+  noctalia-state - .local/state/noctalia/settings.toml (настройки GUI; перекрывают config.toml; storage.key — секрет)
   mimeapps      - .config/mimeapps.list (ассоциации приложений)
   xdg           - .config/user-dirs.dirs
   xdg-locale    - .config/user-dirs.locale
@@ -34,6 +34,13 @@ unload_mySysFile — восстановить конфиги из бэкапа
 Машинно-зависимое: niri (cfg/display.kdl: имя выхода, режим, scale) и
 noctalia-state (бар, размещение панелей по мониторам). На другой машине эти
 строки ожидаемо различаются — восстанавливать осознанно, а не заливать вслепую.
+
+Noctalia, три файла:
+  config.toml          - ~/.config/noctalia/ — ручной переносимый слой, грузится первым;
+  settings.toml        - ~/.local/state/noctalia/ — настройки GUI, грузится последним и перекрывает config.toml;
+  noctalia-config.toml - my_files/ — снимок обоих (GUI-экспорт), активным конфигом НЕ является.
+В .config/noctalia/ держим только config.toml: любой другой *.toml там становится активным слоем.
+storage.key, историю уведомлений и буфер не копируем: без ключа .enc не читаются.
 
 Пример:
   unload_mySysFile zsh bash или unload_mySysFile all

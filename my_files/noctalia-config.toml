@@ -1,0 +1,144 @@
+# Снимок конфигурации Noctalia — GUI-экспорт «Объединённая пользовательская
+# конфигурация», снят 2026-11-29.
+#
+# Это НЕ активный конфиг: файл лежит в my_files, Noctalia его не загружает.
+# Живые слои:
+#   ~/.config/noctalia/config.toml          — ручной переносимый слой (грузится первым);
+#   ~/.local/state/noctalia/settings.toml   — настройки GUI (грузятся последними,
+#                                             перекрывают config.toml).
+# В снимке есть машинные значения (путь обоев, монитор HDMI-A-1) — при переносе
+# на другую машину их надо поправить. Паролей и токенов в нём нет.
+
+[bar.default]
+background_opacity = 0.5199999883770943
+capsule_border_width = 1.5
+capsule_group = []
+capsule_thickness = 0.699999988079071
+margin_edge = 1
+margin_ends = 120
+padding = 20
+start = [ "workspaces" ]
+thickness = 22
+widget_spacing = 12
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = true
+    timeout = 7200.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 720.0
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@HDMI-A-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[plugins]
+enabled = [ "kenn/keybind-cheatsheet" ]
+
+[shell]
+font_family = "JetBrainsMono Nerd Font"
+polkit_agent = true
+show_close_buttons = false
+
+    [shell.panel]
+    border_width = 20.0
+    session_placement = "floating"
+    session_position = "top_right"
+
+[storage]
+key_file = "/home/weed/.local/state/noctalia/storage.key"
+key_source = "file"
+
+[theme]
+builtin = "Gruvbox"
+community_palette = "ADW"
+mode = "dark"
+source = "builtin"
+wallpaper_scheme = "muted"
+
+    [theme.templates]
+    builtin_ids = [ "niri" ]
+
+[wallpaper.default]
+path = "/home/weed/Pictures/boat-city-cityscape-anime-water-building-798158-wallhere.com.jpg"
+
+[wallpaper.last]
+path = "/home/weed/Pictures/boat-city-cityscape-anime-water-building-798158-wallhere.com.jpg"
+
+[wallpaper.monitors.HDMI-A-1]
+path = "/home/weed/Pictures/boat-city-cityscape-anime-water-building-798158-wallhere.com.jpg"
+
+[[wallpaper.favorite]]
+builtin_palette = "Gruvbox"
+palette_source = "builtin"
+path = "/usr/share/noctalia/assets/noctalia-wallpaper.png"
+theme_mode = "dark"
+
+[[wallpaper.favorite]]
+builtin_palette = "Gruvbox"
+palette_source = "builtin"
+path = "/home/weed/Pictures/boat-city-cityscape-anime-water-building-798158-wallhere.com.jpg"
+theme_mode = "dark"
+
+[widget.launcher]
+enabled = false
+
+[widget.workspaces]
+hide_when_empty = true
