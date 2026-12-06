@@ -13,7 +13,7 @@ created: 2026-11-21
 > Приоритет решений: сначала родной инструмент CachyOS/Arch, потом общелинуксовый, и только если это дёшево — ветка совместимости с macOS.
 > Текущее состояние (2026-11-27): DSH восстановлен, плагины проверены; niri с автологином SDDM и локскрином Noctalia, монитор на 100 Гц; kitty/alacritty, nvim и mimeapps/XDG настроены; добавлен `syspy` для системных python-утилит; конфиг Noctalia вычищен до curated `config.toml` + `settings.toml`; репозиторий на ветках `macos` и `linux`, обе запушены в `Backups`.
 > В конце файла — «Что уже сделано» и «Нюансы и грабли»; следующая сессия должна начинать с них.
-> Актуален на 2026-11-29. Предыдущие актуализации: 2026-11-27 (коммит с `syspy`) и `8530cd1` (2026-11-22); с `876c9cc` (2026-11-25) журнал отставал, записи за 23–29 ноября дописаны задним числом.
+> Актуален на 2026-12-06. Предыдущие актуализации: 2026-11-29, 2026-11-27 (коммит с `syspy`) и `8530cd1` (2026-11-22); с `876c9cc` (2026-11-25) журнал отставал, записи дописаны задним числом.
 
 ## Содержание
 - [[#Цель и принципы]]
@@ -389,7 +389,7 @@ git status
 
 ## Напоминалка: клавиши
 
-> Текущее: `Mod` = Super; cheatsheet — `Mod+F1`; launcher — `Mod+Space`; `Mod+Shift+N` — уведомления; `Mod+Alt+N` — DND; `Mod+Return` — kitty; `Mod+B` — Zen; `Mod+Shift+V` — буфер Noctalia; `Mod+S` — control center; `Mod+Shift+A/M/W/B` — звук, система, Wi-Fi, Bluetooth; `F5`/`F6`/`F7` — play-pause/назад/вперёд; `F8`/`F9`/`F10` — громкость −/+/mute; focus — `Mod+hjkl`; move — `Mod+Shift+hjkl`; resize — `Mod+Ctrl+hjkl`; workspace — `Mod+Alt+J/K`; floating move — `Mod+Ctrl+Alt+hjkl`; floating resize — `Mod+Ctrl+Alt+Shift+hjkl`; floating/tiling focus — `Mod+V`; screenshot area/screen/window — `Mod+Print`, `Mod+Shift+Print`, `Mod+Ctrl+Print`; CapsLock = Ctrl; раскладка — Alt+Shift; gaps 8, radius 10, opacity 0.94.
+> Текущее: `Mod` = Super; cheatsheet — `Mod+F1`; launcher — `Mod+Space`; `Mod+Shift+N` — уведомления; `Mod+Alt+N` — DND; `Mod+Return` — kitty; `Mod+B` — Zen; `Mod+Shift+V` — буфер Noctalia; `Mod+W` — закрыть окно; `Mod+Q` — закрыть приложение (все окна); `Mod+G` — вкладки в колонке; `Mod+S` — control center; `Mod+Shift+A/M/W/B` — звук, система, Wi-Fi, Bluetooth; `F5`/`F6`/`F7` — play-pause/назад/вперёд; `F8`/`F9`/`F10` — громкость −/+/mute; focus — `Mod+hjkl`; move — `Mod+Shift+hjkl`; resize — `Mod+Ctrl+hjkl`; workspace — `Mod+Alt+J/K`; floating move — `Mod+Ctrl+Alt+hjkl`; floating resize — `Mod+Ctrl+Alt+Shift+hjkl`; floating/tiling focus — `Mod+V`; screenshot area/screen/window — `Mod+Print`, `Mod+Shift+Print`, `Mod+Ctrl+Print`; CapsLock = Ctrl; раскладка — Alt+Shift; gaps 8, radius 10, opacity 0.94.
 
 
 > [!note] Цель
@@ -499,6 +499,8 @@ git status
 
 - **Карта клавиш обновлена.** `my_files/keymaps/01-wm-shell.png`: `Mod+Shift+N` — уведомления, `Mod+Alt+N` — DND; добавлены блоки «F-клавиши» (`F5`–`F10`: play-pause, назад, вперёд, громкость −/+/mute) и «Панели Noctalia» (`Mod+Shift+A/M/W/B`). Стиль, палитра и шрифты прежние, существующие блоки не сдвигались; полотно выросло 3006 → 3200 px, футер — «блоков: 8 · сочетаний: 124».
 
+- **Закрытие окна и приложения.** `Mod+W` — `close-window` (вежливый запрос приложению), `Mod+Q` — `~/.config/niri/scripts/kill-focused.sh`: берёт `app_id` сфокусированного окна, собирает PID всех окон с этим `app_id` через `niri msg --json windows`, шлёт `SIGTERM`, ждёт до 2 с, затем `SIGKILL`. Так Telegram закрывается целиком, а kitty (каждое окно — отдельный процесс) закрывает все терминалы. Вкладки в колонке переехали с `Mod+W` на `Mod+G`. Карта `01-wm-shell.png`: `Mod+G` — Tabbed-колонка, `Mod+W` — Закрыть окно, `Mod+Q` — Закрыть приложение; сочетаний 126.
+
 ## Нюансы и грабли
 
 1. **Установленные копии плагина — hardlink'и на исходник.** После `npm run build` новый `lib/notify.js` появился и в `~/.dsh/profiles/*/node_modules/dsh-session-alerts/lib/`, но запущенный TUI держит старый модуль в памяти. Нужен перезапуск, а не только пересборка.
@@ -569,4 +571,6 @@ git status
 50. **Локаль и разбор вывода внешних команд.** `diff -rq` (как и другие coreutils/git) печатает сообщения на языке локали: при `LANG=ru_RU.UTF-8` вместо `Only in ...` приходит «Только в ...», и разбор по английским шаблонам молча не срабатывает. Так было в `diff_mySysFile` во всех трёх ветках: обычный режим терял детали, а режим `diff` печатал «различий не найдено». Правило: либо `LC_ALL=C` перед командой, либо решение по коду возврата, а не по тексту. Исправлено в `linux` (`c5fc63d`), `macos` (`7b68a7a`) и `min` (`1a6638e`). Остальные функции проверены: `vault_merge` использует `cmp -s` (код возврата), `dsh_backup` берёт только числовые поля, `gdbranch` — имена ref'ов, `backup`/`unload`/`y`/`syspy` текст не парсят.
 
 51. **Noctalia: что из state бэкапить.** В `~/.local/state/noctalia/` (50 МБ) нужен один файл — `settings.toml` (настройки GUI). `state.toml` — UI-состояние (annotate, панель обоев, миграции); `storage.key` — секрет для `notification_history.enc` и `clipboard/` (без него не расшифровать); `plugins/` и `plugin-cache/` — 49 МБ кэша и материализованных плагинов; `community-*` качается заново; `usage_counts`/`screen_time`/`recently_used` — статистика. Итоговый набор бэкапа: `config.toml` + `settings.toml`, ключ — отдельно и не в git.
+
+52. **`close-window` ≠ закрытие приложения.** Niri `close-window` только просит приложение закрыть текущее окно: трей, другие окна, диалог сохранения или игнорирование запроса — процесс остаётся. `kill-focused.sh` закрывает приложение целиком: берёт `app_id` из `niri msg --json focused-window`, собирает PID всех окон с тем же `app_id` из `niri msg --json windows`, шлёт `SIGTERM`, ждёт до 2 с, добивает `SIGKILL`. Поэтому kitty (каждое окно — отдельный процесс) закрывает все терминалы, а Telegram — весь процесс. `SIGKILL` не даёт сохранить данные. Скрипт лежит в `~/.config/niri/scripts/`, а не в zsh-функциях: niri запускает команды через `sh`, интерактивный zsh там не участвует.
 

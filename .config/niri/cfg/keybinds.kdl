@@ -55,7 +55,8 @@ binds {
     XF86MonBrightnessDown               allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
 
     // ─── Window Movement and Focus ───
-    Mod+Q                               { close-window; }
+    Mod+Q                               { spawn-sh "~/.config/niri/scripts/kill-focused.sh"; }
+    Mod+W                               { close-window; }
 
     Mod+Left                            { focus-column-left; }
     Mod+H                               { focus-column-left; }
@@ -164,7 +165,7 @@ binds {
     Mod+T                               { toggle-window-floating; }
     Mod+F                               { maximize-column; }
     Mod+Shift+F                         { fullscreen-window; }
-    Mod+W                               { toggle-column-tabbed-display; }
+    Mod+G                               { toggle-column-tabbed-display; }
     Mod+M                               { maximize-window-to-edges; }
 
     // ─── Screenshots ───

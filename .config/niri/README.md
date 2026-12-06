@@ -48,7 +48,7 @@ diff_mySysFile niri noctalia noctalia-state   # ожидаем «Различи�
 
 | Компонент | Из репозитория | Куда |
 |---|---|---|
-| `niri` | `.config/niri/` | `~/.config/niri/` (включая `scripts/autolock-on-boot.sh`) |
+| `niri` | `.config/niri/` | `~/.config/niri/` (включая `scripts/autolock-on-boot.sh` и `scripts/kill-focused.sh`) |
 | `noctalia` | `.config/noctalia/` | `~/.config/noctalia/` |
 | `noctalia-state` | `.local/state/noctalia/settings.toml` | `~/.local/state/noctalia/settings.toml` |
 
@@ -98,7 +98,7 @@ hexadecimal key` и не сохраняет историю.
 
 ```bash
 niri validate
-sh -n ~/.config/niri/scripts/autolock-on-boot.sh
+sh -n ~/.config/niri/scripts/autolock-on-boot.sh ~/.config/niri/scripts/kill-focused.sh
 noctalia config validate
 ```
 
@@ -147,6 +147,7 @@ cd ~/Documents/ForSys/Backup && git add -A && git commit -m "niri/noctalia: ..."
 | `cfg/misc.kdl` | окружение Qt/Electron под Wayland, курсор, blur композитора |
 | `noctalia.kdl` | цвета focus-ring/border/tab-indicator под Gruvbox |
 | `scripts/autolock-on-boot.sh` | лок Noctalia при первом входе после загрузки |
+| `scripts/kill-focused.sh` | завершение всех окон приложения сфокусированного окна (`Mod+Q`) |
 
 ## Зачем ставить на другой машине
 
