@@ -389,7 +389,7 @@ git status
 
 ## Напоминалка: клавиши
 
-> Текущее: `Mod` = Super; cheatsheet — `Mod+F1`; launcher — `Mod+Space`; `Mod+Shift+N` — уведомления; `Mod+Alt+N` — DND; `Mod+Return` — kitty; `Mod+B` — Zen; `Mod+Shift+V` — буфер Noctalia; `Mod+W` — закрыть окно; `Mod+Q` — закрыть приложение (все окна); `Mod+G` — вкладки в колонке; `Mod+S` — control center; `Mod+Shift+A/M/W/B` — звук, система, Wi-Fi, Bluetooth; `F5`/`F6`/`F7` — play-pause/назад/вперёд; `F8`/`F9`/`F10` — громкость −/+/mute; focus — `Mod+hjkl`; move — `Mod+Shift+hjkl`; resize — `Mod+Ctrl+hjkl`; workspace — `Mod+Alt+J/K`; floating move — `Mod+Ctrl+Alt+hjkl`; floating resize — `Mod+Ctrl+Alt+Shift+hjkl`; floating/tiling focus — `Mod+V`; screenshot area/screen/window — `Mod+Print`, `Mod+Shift+Print`, `Mod+Ctrl+Print`; CapsLock = Ctrl; раскладка — Alt+Shift; gaps 8, radius 10, opacity 0.94.
+> Текущее: `Mod` = Super; cheatsheet — `Mod+F1`; launcher — `Mod+Space`; `Mod+Shift+N` — уведомления; `Mod+Alt+N` — DND; `Mod+Return` — kitty; `Mod+B` — Zen; `Mod+E` — kitty + yazi (домашний каталог); `Mod+Shift+E` — Nautilus; `Mod+Shift+V` — буфер Noctalia; `Mod+W` — закрыть окно; `Mod+Q` — закрыть приложение (все окна); `Mod+G` — вкладки в колонке; `Mod+S` — control center; `Mod+Shift+A/M/W/B` — звук, система, Wi-Fi, Bluetooth; `F5`/`F6`/`F7` — play-pause/назад/вперёд; `F8`/`F9`/`F10` — громкость −/+/mute; focus — `Mod+hjkl`; move — `Mod+Shift+hjkl`; resize — `Mod+Ctrl+hjkl`; workspace — `Mod+Alt+J/K`; floating move — `Mod+Ctrl+Alt+hjkl`; floating resize — `Mod+Ctrl+Alt+Shift+hjkl`; floating/tiling focus — `Mod+V`; screenshot area/screen/window — `Mod+Print`, `Mod+Shift+Print`, `Mod+Ctrl+Print`; CapsLock = Ctrl; раскладка — Alt+Shift; gaps 8, radius 10, opacity 0.94.
 
 
 > [!note] Цель
@@ -500,6 +500,8 @@ git status
 - **Карта клавиш обновлена.** `my_files/keymaps/01-wm-shell.png`: `Mod+Shift+N` — уведомления, `Mod+Alt+N` — DND; добавлены блоки «F-клавиши» (`F5`–`F10`: play-pause, назад, вперёд, громкость −/+/mute) и «Панели Noctalia» (`Mod+Shift+A/M/W/B`). Стиль, палитра и шрифты прежние, существующие блоки не сдвигались; полотно выросло 3006 → 3200 px, футер — «блоков: 8 · сочетаний: 124».
 
 - **Закрытие окна и приложения.** `Mod+W` — `close-window` (вежливый запрос приложению), `Mod+Q` — `~/.config/niri/scripts/kill-focused.sh`: берёт `app_id` сфокусированного окна, собирает PID всех окон с этим `app_id` через `niri msg --json windows`, шлёт `SIGTERM`, ждёт до 2 с, затем `SIGKILL`. Так Telegram закрывается целиком, а kitty (каждое окно — отдельный процесс) закрывает все терминалы. Вкладки в колонке переехали с `Mod+W` на `Mod+G`. Карта `01-wm-shell.png`: `Mod+G` — Tabbed-колонка, `Mod+W` — Закрыть окно, `Mod+Q` — Закрыть приложение; сочетаний 126.
+
+- **Файловый менеджер.** `Mod+E` открывает `kitty -d ~ yazi` (yazi стартует в домашнем каталоге, `--title` не ставим — yazi сам меняет заголовок), `Mod+Shift+E` — Nautilus. Карта `01-wm-shell.png`: строка `Mod+E` — «kitty + yazi», добавлена `Mod+Shift+E` — «Nautilus»; сочетаний 127. Заодно удалена закомментированная строка `Mod+Shift+E → Zed` (осталась от шаблона, Zed не установлен).
 
 ## Нюансы и грабли
 
