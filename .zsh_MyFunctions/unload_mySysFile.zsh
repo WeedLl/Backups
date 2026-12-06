@@ -4,33 +4,21 @@ unload_mySysFile() {
 unload_mySysFile — восстановить конфиги из бэкапа
 
 Доступные компоненты:
-  bash          - .bash_profile
   zsh           - .zshrc
   zshf          - .zsh_MyFunctions/
   omz           - .oh-my-zsh/custom/
-  ultisnips     - .vim/UltiSnips/
-  vim           - .vimrc
   nvim          - .config/nvim/
-  neovide       - .config/neovide/config.toml
-  ideavim       - .ideavimrc
   git           - .gitconfig
-  lazygit       - .config/lazygit/config.yml
-  psql          - .config/psql/.psqlrc
-  pgcli         - .config/pgcli/config
-  mycli         - .config/mycli/.myclirc
   btop          - .config/btop/btop.conf
   kitty         - .config/kitty/
-  alacritty     - .config/alacritty/
   yazi          - .config/yazi/
-  tmux          - .config/tmux/tmux.conf
-  aerospace     - .config/aerospace/aerospace.toml
   treemd        - .config/treemd/config.toml
 
 Режим:
   all           - все компоненты
 
 Пример:
-  unload_mySysFile zsh bash
+  unload_mySysFile zsh yazi
   unload_mySysFile all
 EOF
 		return 0
@@ -45,31 +33,19 @@ EOF
 	fi
 	typeset -A items
 	items=(
-		bash "$src/.bash_profile:~/.bash_profile"
 		zsh "$src/.zshrc:~/.zshrc"
 		zshf "$src/.zsh_MyFunctions/:~/.zsh_MyFunctions"
-		vim "$src/.vimrc:~/.vimrc"
 		nvim "$src/.config/nvim/:~/.config/nvim"
-		neovide "$src/.config/neovide/config.toml:~/.config/neovide/config.toml"
-		ideavim "$src/.ideavimrc:~/.ideavimrc"
 		git "$src/.gitconfig:~/.gitconfig"
-		lazygit "$src/.config/lazygit/config.yml:~/.config/lazygit/config.yml"
-		psql "$src/.config/psql/.psqlrc:~/.config/psql/.psqlrc"
-		pgcli "$src/.config/pgcli/config:~/.config/pgcli/config"
-		mycli "$src/.config/mycli/.myclirc:~/.config/mycli/.myclirc"
-		ultisnips "$src/.vim/UltiSnips/:~/.vim/UltiSnips"
 		omz "$src/.oh-my-zsh/custom/:~/.oh-my-zsh/custom"
 		btop "$src/.config/btop/btop.conf:~/.config/btop/btop.conf"
 		kitty "$src/.config/kitty/:~/.config/kitty"
-		alacritty "$src/.config/alacritty/:~/.config/alacritty"
 		yazi "$src/.config/yazi/:~/.config/yazi"
-		tmux "$src/.config/tmux/tmux.conf:~/.config/tmux/tmux.conf"
-		aerospace "$src/.config/aerospace/aerospace.toml:~/.config/aerospace/aerospace.toml"
 		treemd "$src/.config/treemd/config.toml:~/.config/treemd/config.toml"
 	)
 
 	if [[ $# -eq 0 ]]; then
-		echo "Использование: unload_mySysFile [-h|--help] [bash|zsh|zshf|omz|ultisnips|vim|nvim|neovide|ideavim|git|lazygit|psql|pgcli|mycli|btop|kitty|alacritty|yazi|tmux|aerospace|treemd|all]"
+		echo "Использование: unload_mySysFile [-h|--help] [zsh|zshf|omz|nvim|git|btop|kitty|yazi|treemd|all]"
 		return 1
 	fi
 

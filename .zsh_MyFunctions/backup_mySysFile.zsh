@@ -4,33 +4,21 @@ backup_mySysFile() {
 backup_mySysFile — обновить бэкап конфигов
 
 Доступные компоненты:
-  bash          - .bash_profile
   zsh           - .zshrc
   zshf          - .zsh_MyFunctions/
   omz           - .oh-my-zsh/custom/
-  ultisnips     - .vim/UltiSnips/
-  vim           - .vimrc
   nvim          - .config/nvim/
-  neovide       - .config/neovide/config.toml
-  ideavim       - .ideavimrc
   git           - .gitconfig
-  lazygit       - .config/lazygit/config.yml
-  psql          - .config/psql/.psqlrc
-  pgcli         - .config/pgcli/config
-  mycli         - .config/mycli/.myclirc
   btop          - .config/btop/btop.conf
   kitty         - .config/kitty/
-  alacritty     - .config/alacritty/
   yazi          - .config/yazi/
-  tmux          - .config/tmux/tmux.conf
-  aerospace     - .config/aerospace/aerospace.toml
   treemd        - .config/treemd/config.toml
 
 Режим:
   all           - все компоненты
 
 Пример:
-  backup_mySysFile zsh bash
+  backup_mySysFile zsh yazi
   backup_mySysFile all
 EOF
 		return 0
@@ -42,31 +30,19 @@ EOF
 
 	typeset -A items
 	items=(
-		bash "~/.bash_profile:$dest/.bash_profile"
 		zsh "~/.zshrc:$dest/.zshrc"
 		zshf "~/.zsh_MyFunctions/:$dest/.zsh_MyFunctions"
-		vim "~/.vimrc:$dest/.vimrc"
 		nvim "~/.config/nvim/:$dest/.config/nvim"
-		neovide "~/.config/neovide/config.toml:$dest/.config/neovide/config.toml"
-		ideavim "~/.ideavimrc:$dest/.ideavimrc"
 		git "~/.gitconfig:$dest/.gitconfig"
-		lazygit "~/.config/lazygit/config.yml:$dest/.config/lazygit/config.yml"
-		psql "~/.config/psql/.psqlrc:$dest/.config/psql/.psqlrc"
-		pgcli "~/.config/pgcli/config:$dest/.config/pgcli/config"
-		mycli "~/.config/mycli/.myclirc:$dest/.config/mycli/.myclirc"
-		ultisnips "~/.vim/UltiSnips/:$dest/.vim/UltiSnips"
 		omz "~/.oh-my-zsh/custom/:$dest/.oh-my-zsh/custom"
 		btop "~/.config/btop/btop.conf:$dest/.config/btop/btop.conf"
 		kitty "~/.config/kitty/:$dest/.config/kitty"
-		alacritty "~/.config/alacritty/:$dest/.config/alacritty"
 		yazi "~/.config/yazi/:$dest/.config/yazi"
-		tmux "~/.config/tmux/tmux.conf:$dest/.config/tmux/tmux.conf"
-		aerospace "~/.config/aerospace/aerospace.toml:$dest/.config/aerospace/aerospace.toml"
 		treemd "~/.config/treemd/config.toml:$dest/.config/treemd/config.toml"
 	)
 
 	if [[ $# -eq 0 ]]; then
-		echo "Использование: backup_mySysFile [-h|--help] [bash|zsh|zshf|omz|ultisnips|vim|nvim|neovide|ideavim|git|lazygit|psql|pgcli|mycli|btop|kitty|alacritty|yazi|tmux|aerospace|treemd|all]"
+		echo "Использование: backup_mySysFile [-h|--help] [zsh|zshf|omz|nvim|git|btop|kitty|yazi|treemd|all]"
 		return 1
 	fi
 
