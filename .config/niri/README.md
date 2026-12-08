@@ -147,7 +147,8 @@ cd ~/Documents/ForSys/Backup && git add -A && git commit -m "niri/noctalia: ..."
 | `cfg/misc.kdl` | окружение Qt/Electron под Wayland, курсор, blur композитора |
 | `noctalia.kdl` | цвета focus-ring/border/tab-indicator под Gruvbox |
 | `scripts/autolock-on-boot.sh` | лок Noctalia при первом входе после загрузки |
-| `scripts/kill-focused.sh` | завершение всех окон приложения сфокусированного окна (`Mod+Q`) |
+| `scripts/kill-focused.sh` | завершение приложения целиком (`Mod+Q`): Wayland — по `app_id`, X11 — через `xprop` и корень процесса; Xwayland защищён, при неудаче — `close-window` + уведомление; лог — `~/.cache/niri/kill-focused.log` |
+| `scripts/x11-ids.py` | перечисление X11-окон для `Mod+Q` (python3 + libX11, без xdotool/xwininfo) |
 
 ## Зачем ставить на другой машине
 
