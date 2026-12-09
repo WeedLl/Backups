@@ -32,6 +32,7 @@ diff_mySysFile — сравнить текущие файлы с бэкапом.
   yazi          - .config/yazi/
   tmux          - .config/tmux/tmux.conf
   treemd        - .config/treemd/config.toml
+  mpv           - .config/mpv/ (mpv.conf + input.conf; vim-навигация)
   niri          - .config/niri/ (в cfg/display.kdl — машинные output/mode/scale)
   noctalia      - .config/noctalia/config.toml (ручной переносимый слой; остальные *.toml в каталоге — активные слои)
   noctalia-state - .local/state/noctalia/settings.toml (настройки GUI; перекрывают config.toml; storage.key — секрет)
@@ -100,6 +101,7 @@ EOF
 		yazi "~/.config/yazi:$dest/.config/yazi"
 		tmux "~/.config/tmux/tmux.conf:$dest/.config/tmux/tmux.conf"
 		treemd "~/.config/treemd/config.toml:$dest/.config/treemd/config.toml"
+		mpv "~/.config/mpv:$dest/.config/mpv"
 		niri "~/.config/niri:$dest/.config/niri"
 		noctalia "~/.config/noctalia:$dest/.config/noctalia"
 		noctalia-state "~/.local/state/noctalia/settings.toml:$dest/.local/state/noctalia/settings.toml"

@@ -27,6 +27,7 @@ _DiffBackupUnload() {
 		yazi
 		tmux
 		treemd
+		mpv
 		niri
 		noctalia
 		noctalia-state

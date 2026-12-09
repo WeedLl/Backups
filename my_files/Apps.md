@@ -46,4 +46,6 @@
 4. Discord **(можно установить: pacman)**
 5. PyCharm **(можно установить: pacman)**
 6. Happ — AUR/paru (`happ-desktop-bin`), GUI-клиент xray
+7. mpv — pacman — видео и музыка, vim-навигация (`input.conf`)
+    - `mpv-mpris` — MPRIS для виджета «Медиа» в Noctalia **(можно установить: pacman)**
 - Остальные по желанию

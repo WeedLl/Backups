@@ -19,6 +19,12 @@
         default-window-height { fixed 920; }
     }
 
+    // mpv — видео и музыка: открывать плавающим окном.
+    window-rule {
+        match app-id="mpv"
+        open-floating true
+    }
+
     // if you use steam you will probably like these
     window-rule {
         match app-id="steam"
