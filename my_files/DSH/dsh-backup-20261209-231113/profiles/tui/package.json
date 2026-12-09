@@ -2,8 +2,8 @@
   "name": "dsh-profile-tui",
   "private": true,
   "dependencies": {
-    "@deepseek-harness-tui/dsh-tui": "0.19.0",
-    "dsh-fact-check": "1.5.2",
+    "@deepseek-harness-tui/dsh-tui": "0.20.2",
+    "dsh-fact-check": "2.0.2",
     "dsh-session-alerts": "file:/Users/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-alerts-plagin",
     "dsh-session-delete": "file:/Users/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-delete-plagin",
     "dsh-tui-pkg": "file:/Users/weed/Documents/Ai/DSH/dsh-tui-pkg-ru",

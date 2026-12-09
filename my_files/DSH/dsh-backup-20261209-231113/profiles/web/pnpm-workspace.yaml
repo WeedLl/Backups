@@ -6,3 +6,4 @@ autoInstallPeers: false
 minimumReleaseAgeExclude:
   - dshmarket@1.73.6
   - dsh-context@0.78.2
+  - dsh-cost-meter@1.9.73

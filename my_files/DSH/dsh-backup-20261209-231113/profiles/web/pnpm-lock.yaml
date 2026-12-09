@@ -12,17 +12,17 @@ importers:
         specifier: ~0.3.0
         version: 0.3.0
       dsh-at-file:
-        specifier: https://github.com/omdsh-dev/dsh-at-file/archive/refs/tags/v0.6.3.tar.gz
-        version: https://github.com/omdsh-dev/dsh-at-file/archive/refs/tags/v0.6.3.tar.gz
+        specifier: https://github.com/omdsh-dev/dsh-at-file/archive/refs/tags/v0.7.0.tar.gz
+        version: https://github.com/omdsh-dev/dsh-at-file/archive/refs/tags/v0.7.0.tar.gz
       dsh-composer-markdown:
         specifier: ^0.1.4
         version: 0.1.4
       dsh-context:
-        specifier: 0.78.2
-        version: 0.78.2
+        specifier: 0.85.1
+        version: 0.85.1
       dsh-cost-meter:
-        specifier: 1.9.46
-        version: 1.9.46
+        specifier: 1.9.73
+        version: 1.9.73
       dsh-ctl:
         specifier: ^0.1.1
         version: 0.1.1
@@ -36,8 +36,8 @@ importers:
         specifier: ^0.5.0
         version: 0.5.0
       dshmarket:
-        specifier: 1.73.6
-        version: 1.73.6
+        specifier: 1.73.20
+        version: 1.73.20
 
 packages:
 
@@ -64,9 +64,9 @@ packages:
   argparse@2.0.1:
     resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
 
-  dsh-at-file@https://github.com/omdsh-dev/dsh-at-file/archive/refs/tags/v0.6.3.tar.gz:
-    resolution: {integrity: sha512-6qigR4cN3fF3Kv22ixOqmbrU0qS8J2AW3u0jFUdOhrsmLZy78RY9uct0QRXaN+e8JJTEcvw/5Muducnh/PAY1w==, tarball: https://github.com/omdsh-dev/dsh-at-file/archive/refs/tags/v0.6.3.tar.gz}
-    version: 0.6.3
+  dsh-at-file@https://github.com/omdsh-dev/dsh-at-file/archive/refs/tags/v0.7.0.tar.gz:
+    resolution: {integrity: sha512-Ra9wxenBMfW31twfbv2MLJ8xunW7grUMIg3TJF/q3Ujuxs+VgenU3QWadBwFF3a01E/LaPqqHHfuzHdeKIFR2Q==, tarball: https://github.com/omdsh-dev/dsh-at-file/archive/refs/tags/v0.7.0.tar.gz}
+    version: 0.7.0
     peerDependencies:
       '@deepseek-ai/cordis': ^4.0.1-rc.1
       '@deepseek-ai/dsh-agent': '*'
@@ -74,6 +74,7 @@ packages:
       '@deepseek-ai/dsh-client-connection': '*'
       '@deepseek-ai/dsh-client-locale': '*'
       '@deepseek-ai/dsh-client-runtime': '*'
+      '@deepseek-ai/dsh-client-store': '*'
       '@deepseek-ai/dsh-client-ui-conversation': '*'
       '@deepseek-ai/dsh-client-ui-input-trigger': '*'
       '@deepseek-ai/dsh-client-ui-settings': '*'
@@ -95,6 +96,8 @@ packages:
       '@deepseek-ai/dsh-client-locale':
         optional: true
       '@deepseek-ai/dsh-client-runtime':
+        optional: true
+      '@deepseek-ai/dsh-client-store':
         optional: true
       '@deepseek-ai/dsh-client-ui-conversation':
         optional: true
@@ -119,14 +122,14 @@ packages:
     resolution: {integrity: sha512-797O+RBQwuKelZ0XxS89DNBhXu4RU8lnFQBWAnfvKiULCvb3jHjtg1NT8/pRleWn4Oqo57jbtyaRD+DE2dIQOg==}
     engines: {node: ^22.19.0 || >=24.0.0}
 
-  dsh-context@0.78.2:
-    resolution: {integrity: sha512-aqvtRTvvUWe41jdlZlfiPE0VSnr8I5KVLFXNLusHfnk3tXGOYuN5qoexiOMzaO+RbczKFsThUH7zeXXC+3q6WA==}
-    engines: {dsh: '>=0.2.0-rc.2 || >=0.2.1-rc.2', node: ^22.19.0 || >=24.0.0}
+  dsh-context@0.85.1:
+    resolution: {integrity: sha512-M0Ycbx86SQF19HYRe7zlfsvagtkVGInFUDSZ9je8ti1aSQbxwoECKk0xDd5YcbUCgJLZXMWAgEx61tE0tCkSPA==}
+    engines: {dsh: '>=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1', node: ^22.19.0 || >=24.0.0}
     peerDependencies:
-      '@deepseek-ai/cordis': ^4.0.4
-      '@deepseek-ai/dsh-client-ui-primitives': '>=0.2.0-rc.2 || >=0.2.1-rc.2'
-      '@deepseek-ai/dsh-session': '>=0.2.0-rc.2 || >=0.2.1-rc.2'
-      '@deepseek-ai/schemastery': ^3.18.2
+      '@deepseek-ai/cordis': ^4.0.4 || >=4.0.6-alpha.2 <5.0.0
+      '@deepseek-ai/dsh-client-ui-primitives': '>=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1'
+      '@deepseek-ai/dsh-session': '>=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1'
+      '@deepseek-ai/schemastery': ^3.18.2 || >=3.18.6-alpha.2 <4.0.0
       react: ^18.3.1
       react-dom: ^18.3.1
     peerDependenciesMeta:
@@ -137,14 +140,14 @@ packages:
       react-dom:
         optional: true
 
-  dsh-cost-meter@1.9.46:
-    resolution: {integrity: sha512-W45X1eS1QadhTf+JY0BkBor/5XXVaUrEs5+9Z41kgRQqzThIzzRZVG9F2JCUtE9kKsf5cgUrK8co5QnhC9uh9Q==}
+  dsh-cost-meter@1.9.73:
+    resolution: {integrity: sha512-CasQ0s1VOzWvWlOpXNBv7M67GBP+cvtMXQla9YKNdH6orGmXfct3sIrv5idWQEWFNHXgfGwGr8XyVCTH6nAOCQ==}
     engines: {dsh: '>=0.2.0-rc.1 <0.3.0-0', node: '>=20'}
     os: [darwin, linux, win32]
     hasBin: true
     peerDependencies:
-      '@deepseek-ai/dsh-credentials': '>=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-0 <0.3.0-0'
-      '@deepseek-ai/dsh-home-paths': '>=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-0 <0.3.0-0'
+      '@deepseek-ai/dsh-credentials': '>=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-0 <0.3.0-0 || >=0.2.2-0 <0.3.0-0'
+      '@deepseek-ai/dsh-home-paths': '>=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-0 <0.3.0-0 || >=0.2.2-0 <0.3.0-0'
 
   dsh-ctl@0.1.1:
     resolution: {integrity: sha512-p3EA5Gdp9xp6F1YXa8I41JDb/3FraiQpM+rZjH8D57WVg0H+voUTc8OiJSQyqffAnDy2gKAFwO8xIZHDdce4jw==}
@@ -168,8 +171,8 @@ packages:
     resolution: {integrity: sha512-CTFN16DhP6zwEWnLq02RuJ0KvC2G07ZMh3NXJzaGzLBDPCItmDcmkMEdzx+QNGI1pzyiig2ZHF0/pK49aoNTPw==}
     engines: {node: '>=20'}
 
-  dshmarket@1.73.6:
-    resolution: {integrity: sha512-dfE0kGbF/rVQAbUTLV8m2HTXOpeMjRBB4us0tNDKDGX9IDtNJStSHxT5TuIJaN+RG/PVzF8v1Z2zUyZJpM4RDg==}
+  dshmarket@1.73.20:
+    resolution: {integrity: sha512-rK5vfarRJa4hRoU4TiDkX8Wdr36Miu5WVrM8yQxV4uA+uogyKn1o7/PGSsxxEFFQCx5PARWmvrotRX3HEuVwJw==}
     peerDependencies:
       '@deepseek-ai/cordis': ^4.0.1
       '@deepseek-ai/dsh-settings': ^0.1.0-rc.7 || ^0.1.1-rc.2 || ^0.1.2-alpha.2 || ^0.2.0-rc.1 || ^0.2.1-alpha.3 || ^0.2.1-rc.1
@@ -217,17 +220,17 @@ snapshots:
 
   argparse@2.0.1: {}
 
-  dsh-at-file@https://github.com/omdsh-dev/dsh-at-file/archive/refs/tags/v0.6.3.tar.gz:
+  dsh-at-file@https://github.com/omdsh-dev/dsh-at-file/archive/refs/tags/v0.7.0.tar.gz:
     dependencies:
       zod: 4.6.7
 
   dsh-composer-markdown@0.1.4: {}
 
-  dsh-context@0.78.2:
+  dsh-context@0.85.1:
     dependencies:
       zod: 4.6.7
 
-  dsh-cost-meter@1.9.46:
+  dsh-cost-meter@1.9.73:
     dependencies:
       acorn: 8.15.0
       zod: 4.6.6
@@ -240,7 +243,7 @@ snapshots:
 
   dsh-session-recycle-bin@0.5.0: {}
 
-  dshmarket@1.73.6:
+  dshmarket@1.73.20:
     dependencies:
       js-yaml: 4.3.2
       undici: 7.30.1
