@@ -11,9 +11,9 @@ created: 2026-11-21
 > [!abstract] TL;DR
 > Переезжаем не «с мака на линукс» вообще, а переносим конкретные привычки и конфиги в CachyOS + niri + Noctalia, попутно вычищая macOS-специфику.
 > Приоритет решений: сначала родной инструмент CachyOS/Arch, потом общелинуксовый, и только если это дёшево — ветка совместимости с macOS.
-> Текущее состояние (2026-11-27): DSH восстановлен, плагины проверены; niri с автологином SDDM и локскрином Noctalia, монитор на 100 Гц; kitty/alacritty, nvim и mimeapps/XDG настроены; добавлен `syspy` для системных python-утилит; конфиг Noctalia вычищен до curated `config.toml` + `settings.toml`; репозиторий на ветках `macos` и `linux`, обе запушены в `Backups`.
+> Текущее состояние (2026-12-14): DSH восстановлен; niri с автологином SDDM, локскрином Noctalia и 100 Гц; kitty/alacritty, nvim, mimeapps/XDG настроены; Noctalia — curated `config.toml` + `settings.toml`; mpv вместо VLC (vim-навигация); Bluetooth после сна восстанавливается user-сервисом `wireplumber-resume`; репозиторий на ветках `macos` и `linux`, обе запушены в `Backups`.
 > В конце файла — «Что уже сделано» и «Нюансы и грабли»; следующая сессия должна начинать с них.
-> Актуален на 2026-12-09. Предыдущие актуализации: 2026-12-06, 2026-11-29, 2026-11-27 (коммит с `syspy`) и `8530cd1` (2026-11-22); с `876c9cc` (2026-11-25) журнал отставал, записи дописаны задним числом.
+> Актуален на 2026-12-14. Предыдущие актуализации: 2026-12-06, 2026-11-29, 2026-11-27 (коммит с `syspy`) и `8530cd1` (2026-11-22); с `876c9cc` (2026-11-25) журнал отставал, записи дописаны задним числом.
 
 ## Содержание
 - [[#Цель и принципы]]
@@ -52,9 +52,9 @@ created: 2026-11-21
 
 | Что | Значение |
 |---|---|
-| ОС | CachyOS Linux, `ID_LIKE=arch`, ядро `7.3.5-2-cachyos` |
+| ОС | CachyOS Linux, `ID_LIKE=arch`, ядро `7.3.8-1-cachyos` |
 | Композитор | niri `26.04-1.1`, запуск через SDDM (`niri.desktop`) |
-| Оболочка | Noctalia `5.6.0-1.1`, бинарь `noctalia`, конфиг `~/.config/noctalia/` |
+| Оболочка | Noctalia `5.7.0-1`, бинарь `noctalia`, конфиг `~/.config/noctalia/` |
 | Конфиг niri | `~/.config/niri/config.kdl` |
 | Сессия | Wayland, `XDG_CURRENT_DESKTOP=niri`, `XDG_SESSION_TYPE=wayland`, `WAYLAND_DISPLAY=wayland-1` |
 | D-Bus | сессионная шина есть; `notify-send` 0.8.9 доставляет уведомления |
@@ -64,7 +64,7 @@ created: 2026-11-21
 | Терминалы | kitty `0.51.1`, alacritty `0.17.0` |
 | Буфер обмена | `wl-copy`/`wl-paste` есть; `xclip`, `xsel`, `tmux` пока не установлены |
 | Хеши | `sha256sum` (coreutils), `shasum` из `core_perl` |
-| Obsidian | реестр `~/.config/obsidian/obsidian.json` отсутствует |
+| Obsidian | реестр `~/.config/obsidian/obsidian.json` есть |
 
 > [!tip] Быстрая проверка среды
 > ```bash
@@ -340,8 +340,6 @@ git status
 ## Что дальше
 
 > [!todo] Ближайшие шаги
-> - Звук: переключить профиль карты с IEC958 на аналог или HDMI-аудио и зафиксировать дефолтный sink.
-> - Решить судьбу `full_config.toml` в `~/.config/noctalia/` — он перекрывает `config.toml`.
 > - `dsh-at-file` — ждём совместимую версию, пока не трогать.
 > - Handy: `paru -S handy-bin`, проверить вставку в niri/Noctalia.
 >
@@ -352,7 +350,6 @@ git status
 - Nvim: в реальном GUI проверить `:checkhealth`; LSP-предупреждения ленивые — исчезают после открытия файла.
 - Nvim: при желании поставить TeX (`latexmk`, `bibtex`, `biber`) — vimtex включит компилятор сам.
 - Решить с `mycli`: живой каталог отсутствует, на Linux он ждёт `~/.myclirc`; при установке добавить symlink или перенести файл.
-- Поставить Handy: `paru -S handy-bin`; `wtype` уже установлен — проверить вставку в niri/Noctalia.
 - Поставить `tmux`/`neovide`, если нужны; tmux-конфиг исправлен, neovide-конфига нет.
 
 ## Nvim: аудит
@@ -505,6 +502,8 @@ git status
 
 - **mpv вместо VLC.** Конфиги VLC (`~/.config/vlc`, `~/.local/share/vlc`) удалены; пакеты ждут `sudo pacman -Rns vlc vlc-cli vlc-gui-qt vlc-gui-ncurses vlc-plugins-all` (без пароля не удалить). `~/.config/mpv/mpv.conf`: `vo=gpu-next,wlshm`, `ao=pipewire,pulse,alsa`, сохранение позиции, скриншоты; `input.conf` — vim-навигация (`h/l` ±5 с, `j/k` ±1 с, `H/L` ±60 с, `space`, `9/0` громкость, `m` mute, `[`/`]` скорость, `q/Q`, `s/S`, `f`). MIME: видео и аудио → `mpv.desktop`. niri: правило `app-id="mpv"` + `open-floating true`. Noctalia: иконки в трее у mpv нет, виджет «Медиа» работает через MPRIS — нужен `mpv-mpris` (не установлен).
 
+- **Bluetooth после сна.** После S3 AX211 сбрасывается, `hci0` заново грузит прошивку, WirePlumber получает `GetManagedObjects: NoReply` и до конца сессии не регистрирует A2DP-эндпоинты (`a2dp-sink profile connect failed: Protocol not available`). Быстро — `systemctl --user restart wireplumber`; постоянно — user-сервис `wireplumber-resume` (`~/.local/bin/wireplumber-resume.sh` + `~/.config/systemd/user/wireplumber-resume.service`), который слушает logind `PrepareForSleep(false)`, ждёт 3 с и перезапускает WirePlumber. Файлы и разбор — `my_files/FIX/bluetooth-wireplumber-resume/` и `doc/2026-12-14-bluetooth-wireplumber-resume.md`. Проверено сигналом: сервис active/enabled, WirePlumber перезапустился, профили на месте. `install.sh` сначала проверяет окружение и пути (`systemctl --user`, `wireplumber.service`, logind, команды, права, существующие файлы) и при проблеме печатает список и выходит с кодом 1; есть `--check`, `--dry-run`, `--force` (с бэкапом), `--uninstall`. На десктопе профили энергосбережения не при чём; `btusb autosuspend` — отдельный USB PM.
+
 ## Нюансы и грабли
 
 1. **Установленные копии плагина — hardlink'и на исходник.** После `npm run build` новый `lib/notify.js` появился и в `~/.dsh/profiles/*/node_modules/dsh-session-alerts/lib/`, но запущенный TUI держит старый модуль в памяти. Нужен перезапуск, а не только пересборка.
@@ -584,5 +583,6 @@ git status
 
 55. **Mod+Q: защита и края.** Фокус перепроверяется: если он сменился между чтением niri и `xprop`, ничего не убивается, приходит уведомление. Перед kill сверяется время старта из `/proc/<pid>/stat` — защита от переиспользования PID. После `SIGTERM` дерево пересобирается каждые 0.2 с, новые дети добиваются. Общие Wayland `app_id` (`electron`, `java`, `wine`, `wine64`, `wine-preloader`, `unknown`) не группируются: убивается только дерево текущего окна, остальные окна не трогаются — с уведомлением. Для Steam работает alias-таблица (`steam`, `steamwebhelper`) и стоп-лист обёрток (`pv-adverb`, `srt-bwrap`, `srt-client-container`, `x86_64-linux-gn`), поэтому подъём к корню не зависит от заголовка. Для Wine/Proton generic-классов (`wine`, `wine64`, `steam_app_*`) корнем считается процесс окна, но только при признаках `proton`/`wine`/`steamapps` и если это не Steam. Остальные X11-окна того же класса ищутся через `scripts/x11-ids.py` (python3 + libX11, без xdotool) и их деревья тоже убиваются; если под классом нашлись отдельные процессы — приходит уведомление «другие окна класса …». После kill проверяются живые процессы и оставшиеся окна — «закрыто не всё» с подсказкой. Если процесс защищён или не хватает прав — отдельное уведомление. Все события пишутся в `~/.cache/niri/kill-focused.log`. Остаются края: reparent-демонизация между снимком и kill; DND скрывает уведомления; Mod+Q на Steam закрывает и запущенную игру; при неизвестном generic `WM_CLASS` — только `close-window`.
 
-56. **mpv и Noctalia: трей vs MPRIS.** У mpv нет StatusNotifier-иконки, поэтому в трее Noctalia он не появляется. Медиа-виджет и панель Noctalia читают MPRIS; без пакета `mpv-mpris` mpv там не виден. На этой машине сейчас рассинхрон NVIDIA: модуль ядра 620.73.04, userspace 620.85.02 — Vulkan/EGL падают, поэтому в `mpv.conf` стоит `vo=gpu-next,wlshm`: до ребута работает программный вывод, после — GPU. `nvlc` — это `vlc -I ncurses`; его клавиши жёстко зашиты, `--key-*` он не читает, поэтому для vim-навигации выбран mpv.
+56. **mpv и Noctalia: трей vs MPRIS.** У mpv нет StatusNotifier-иконки, поэтому в трее Noctalia он не появляется. Медиа-виджет и панель Noctalia читают MPRIS; без пакета `mpv-mpris` mpv там не виден. На момент настройки был рассинхрон NVIDIA: модуль ядра 620.73.04, userspace 620.85.02 — Vulkan/EGL падали. После ребута модуль и userspace совпали (620.85.02), но `gpu-next`/`gpu` у mpv на этой связке всё ещё падают (Vulkan/EGL), поэтому `vo=gpu-next,wlshm` оставлен: фактически работает `wlshm`, GPU-путь надо перепроверить после обновления mpv/libplacebo/NVIDIA. `nvlc` — это `vlc -I ncurses`; его клавиши жёстко зашиты, `--key-*` он не читает, поэтому для vim-навигации выбран mpv.
 
+57. **Bluetooth после сна: связка, а не «сломанный наушник».** После S3 xhci сбрасывает USB-комбо AX211 (`8087:0033`), `hci0` заново грузит `intel/ibt-1040-0041.sfi`, а WirePlumber успевает опросить BlueZ до его готовности и получает `GetManagedObjects: NoReply`; повторного опроса нет, A2DP-эндпоинты не регистрируются до конца сессии. Сопряжение при этом целое — переспаривание не помогает. На десктопе это не про профили энергосбережения (батареи нет, `/sys/class/power_supply/` пуст), а про порядок запуска после resume; `btusb enable_autosuspend` — отдельный USB runtime PM, может добавлять сбросы, но сам гонку не лечит. Решение — user-сервис `wireplumber-resume`, который слушает `PrepareForSleep(false)` и перезапускает WirePlumber (root не нужен). На новой машине переносится, если там systemd + PipeWire/WirePlumber + logind; при PulseAudio команда другая, при отсутствии сна сервис не нужен, для другого адаптера udev/`btusb`-твики требуют своих ID. Симптомы и проверка — `doc/2026-12-14-bluetooth-wireplumber-resume.md`.

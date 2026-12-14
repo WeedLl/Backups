@@ -1,0 +1,13 @@
+[Unit]
+Description=Restart WirePlumber after resume
+After=wireplumber.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/wireplumber-resume.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
