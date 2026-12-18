@@ -244,7 +244,7 @@
 {"text":"объясни подробно разницу между adopt и форк, если ответ устроит меня, то допиши его в наш файл, но сейчас, он находится уже в волте obsidian.","ts":1795000508893,"project":"/Users/weed/Documents/DSH"}
 {"text":"хорошо, но пусть ссылки будут как wiki ссылки в obsidian","ts":1795000725628,"project":"/Users/weed/Documents/DSH"}
 {"text":"/agentview","ts":1795000807868,"project":"/Users/weed/Documents/DSH"}
-{"text":"/agentview","ts":1795289074264}
+{"text":"/agentview","ts":1795733466433}
 {"text":"в нашем скиле, какие сейчас обязательные properies выставляются и какие могут быть","ts":1795002126070,"project":"/Users/weed/Documents/DSH"}
 {"text":"1. Пройдись по моим заметкам, укажи те, где отсутсвтует type\n2. Мне нужно, чтобы скил всегда создавал поле type, если он не знает что писать - справшивал или оставлял пустым.\n3. Добавь в type - backup \n4. Откуда он берет type?\n5. Поправь валидатор\n6. Поправь второй пункт\n\nсоздай копиб скила в рабочей директории и все изменения вноси там","ts":1795002471436,"project":"/Users/weed/Documents/DSH"}
 {"text":"/permission","ts":1795002476612,"project":"/Users/weed/Documents/DSH"}
@@ -262,56 +262,237 @@
 {"text":"как сейчас полдключены мои скиллы и плагины? Я так понял, что какие-то симлинками, а какие-то просто копированы. Кроме того, у меня есть свои копии в forsys/backup\nДумаю, как бы сделать меньше ненужных копий","ts":1795008719734,"project":"/Users/weed/Documents/DSH"}
 {"text":"/agentview","ts":1795009770474,"project":"/Users/weed/Documents/DSH"}
 {"text":"дай мне коммит мэсседж, который будет емкой отображать то, что мы сделали","ts":1795010322444,"project":"/Users/weed/Documents/DSH"}
-{"text":"создай копию папки backup там рядом, внесенные \nДалее работать будем этой папкой\nПроверь плагины, они были написаны на mac, здесь могут работать некорректно","ts":1795289150072,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"стой, пути не меняй","ts":1795289202930,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"В старой папке сбрось ветку к последнему , переименуй ветку в macos и запуш. Создай новуй ветку linux, добавь туда наши изменения, но пока не коммить","ts":1795289707097,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"снеси старую ветку master\nветку linux нужно было создать в backup, будем работать там\nbackuplinux будет не нужен, удали","ts":1795289915666,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"коротко, что мы сделали","ts":1795290483587,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"как мне теперь обновить репозиторий на другом пк, где ветка еще master","ts":1795290555424,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"двавй создадим инструкию в .md, в которой будет описано то, чем мы сейчас занеимаемся, а именно - переезжаем с mac на cachyos + niri + noctalia shell, попутно переделывая mac-специфичне вещи так, чтобы они работали на cachy, arch в первую очередь и по возможности в целом на linux, если это оправдано.\nВ конце файла будет необходимо писать все то, что уже сделано и какие ест нюансы, это пригодится при переезде между сессиями\n\nЕсли я что-то упустил и есть предложения - слушаю","ts":1795290908801,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"Про пропавшие файлы - я удалил лишнее","ts":1795291005718,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"пусть этот файл будет в DSH в папке, как предписыват скилл","ts":1795291276033,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"двай начнем с .zsh_MyFunctions (в backups), проверь мои функции на работоспособность","ts":1795291394538,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"Ты нашел столько ошибок, но на mac работало нормально, с чем связано?\nособенно с функциями backup и unload\nКстати, ты проверил, чтобы пути подходили мой системе?","ts":1795291878512,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"На маке я устанавливал разные версии python через brew и нееобходимую системе ставил в.global_venv. Как лучше поступить тут?","ts":1795292115268,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"ты хочешь сказать, что если сделаю global_venv на 3.15, то что-то сломается?\nИ почему uv а не brew для linux? Я так понял, что систмные менеджеры пакетов устанавлиют только одну версию. Поэтому думал для таких целей взять brew и там устанавливать доп версии того, что нужно","ts":1795292395176,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"посмотри схему zshrc для maca, примерно так и будет выглядеть path\nС этим есть проблемы?\nНа маке сейчас выглядит так\n/Users/weed/.global_venv/bin:/opt/homebrew/opt/postgresql@15/bin:/opt/homebrew/bin:/opt/home\nbrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/ru\nn/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.securi\nty.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system\n/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/TeX/texbin:~/.dotnet/tools:/Ap\nplications/kitty.app/Contents/MacOS:/Users/weed/.docker/bin","ts":1795292696078,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"как установить brew, через него python 3.15, а потом создать через него .global_venv?","ts":1795292880523,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"теперь давай думать про .zshrc\nне вноси правки сразу, сначала спрашивай и объясняй\nТы увидишь два блока редактирования path, не смотря на typset -U. Так и задумано, чтобы выставить правильный порядок в PATH","ts":1795294686105,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"для fpath проверни ту же схему","ts":1795295243255,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"применяй","ts":1795295511715,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"по той же схеме сделай с .bas","ts":1795295521640,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"запиши напоминлку сделать испралвения найденных ошибок (которые и на mac были ошибками) в функциях, а также улучшить логику zsh и bash rc (это все для ветки macos, но позже)","ts":1795295819546,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"К чему еще мы не прикосались в backup?","ts":1795295852516,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"исправь .gitconfig, .vimrc, проверь установку fzf-tab\nОсталась только папка .config или еще что? Не понял что ты имел ввиду про dsh_backup, мы ведь вроде исправили\nПоправь пути в скиллах","ts":1795296084359,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"Как понять рабочая копия в скиллах?\nА какие изменения ты предлагаешь в корне?\nпапка .config будет на последок\nв my_files разве нужны изменения? Позже мы просто перепишем Apps.md","ts":1795296589816,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"исправь .ideavimrc\nи переходим к .config\nОбрабатывать будем за раз, кроме alacritty, kitty и nvim, они в конце. Nvim самый последний","ts":1795296764015,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"исправь .ideavimrc\nи переходим к .config\nОбрабатывать будем за раз, кроме alacritty, kitty и nvim, они в конце по одному. Nvim самый последний","ts":1795296792808,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"/agentview","ts":1795296799607,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"переходим к alacritty, правки согласовывай","ts":1795296997722,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"двай kitty, по поводу сочетаний помнишь, будем разбираться в конце у всех","ts":1795297307428,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"помечай ошибки, котоыре равносильны и для mac конфига, будем потом исправлять\nпереходим к nvim\nИ еще, допиши к нашему будущему разору сочетаний, что цель сделать vim-like набор, стараясь использовать дефолтные настройки там, где это возможно не в ущерб ощущениям от использования","ts":1795297513358,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"что за niri-backand и для чего, зачем host_prog","ts":1795297795701,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"При работе с nvim КРИТИЧНО!\nСоблюдать имеющуюся структуру и полноту описания. При подключении модулей - показывать где и почему.\n\nХорошо, делай ссылу на global_venv и niri-backand","ts":1795297933592,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"/balance","ts":1795298013776,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"Исправляй остальное с nvim, проверь работоспособность плагинов и checkhealth","ts":1795298385951,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"/agentview","ts":1795298698649,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"давай так, все что ты сам устанавливал не через pacman и тд - дай команды, я установлю так, чтобы они корректно оббновлялись, а после ты удалишь лишнее","ts":1795298937178,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"Установил. В nvim осталось что-то кроме комбинаций клавиш?","ts":1795299091405,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"переходим к App.md \nПосмотри, что противоречит фактическим способам установки, предложи изменения и только пото добавляй\nНе установленное - вынеси в отдельный список","ts":1795299231333,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"структура должна быть прежней. Не установленное - выдели, только для macos - выдели","ts":1795299579750,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"теперь добавь приписку в скобках, еслим уже есть в cachyos или arch","ts":1795299701167,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"приписки должны быть везде, это необходимо при переустановке","ts":1795299772388,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"ты уверен что правильно указал \"eсть в cachyos / arch\"? Имелось ввиду, что предустановлено. Перепроверь\nУбери приписку \"не установлено\", удали приложения, которые только для macos\n\nДай список того, что не установлено по номерам, а также список того, что только macos и с разу с аналогами","ts":1795300232271,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"внес изменения, перепроверь","ts":1795300304821,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"не установлено и тд мне нужно было показать в чате, а в файле верни на места","ts":1795300392376,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"мы друг друга не понимаем\nМне нужно, чтобы к каждой позиции было написано - предустановлено (cachyos/aur), можно устновить из pacman или paru или brew (в таком порядке, первый совпавший)","ts":1795300572903,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"если ты пишешь -pacman, то не нужно потом писать в скобках (можно установить pacman)","ts":1795300784556,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"Удалил лишнее, обнови нумерацию и перепроверь акутальность (предустановлено ли), я нашел, что ты пропустил в некоторых местах","ts":1795300979450,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"какой менеджер у arch?","ts":1795301068534,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"напомни, что не было установлено из первоначального списка и дай аналоги в чат","ts":1795301105832,"project":"/home/weed/Documents/ForSys/DSH"}
-{"text":"дай команду для установки imagemagic (напиши еще что делает), treemd. \nРасскажи про аналог handy, действительно ли он также хорош","ts":1795301202001,"project":"/home/weed/Documents/ForSys/DSH"}
 {"text":"Верни тогда в заметку handy, доп пакет и модели которые к нему были ( вид как у всего файла)\nКроме того, pacman выдал ошибку \"цель не найдена\"","ts":1795301482285,"project":"/home/weed/Documents/ForSys/DSH"}
 {"text":"ты предлогал сделать папку doc и перенести туда файл нашего лога работы, давай так и сделаем и продолжим писать туда процесс","ts":1795301848279,"project":"/home/weed/Documents/ForSys/DSH"}
 {"text":"что у нас осталось?","ts":1795301927281,"project":"/home/weed/Documents/ForSys/DSH"}
 {"text":"делай свежий бэкап dsh\nПроверяй наши zsh функции, но временно забэкапь то, что есть\ndsh-at-file ждет совместимую версию\nЧто значит настроить obsidian реестр?\nЧто за mini.icons","ts":1795302099586,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/background","ts":1795302130028,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/balance","ts":1795302135653,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"почисти лишние файлы - бэкапы и прочий мусор\nдобавь в бэкап конфиг niri и noctalia в соответствующие папки\nДобави niri и noctalia в zsh функции бэкапа, допиши описание, автокоплит, а также укажи в -h, что второй файл noctalia нужно применять вручную\nСделай первый коммит и запуш на сервер. Пусть сообщение будет ёмким, а ттаке укажи, что кеймапы еще не перенастроены","ts":1795302529998,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"настраиваем niri и noctalia\nУ меня стоит плагин noctalia, который должен показыватьтекущие сочетания клавиш, подскажи на какую кнопку он работает\nмне нужно сделать там, чтобы capslock работал как ctrl, как это сделать?\nКроме того, какими клавишами открывать поиск по приложениям?\nКак в целом нам привести клавиши к vim варианту","ts":1795303058472,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"y mena teper ne rabotaet smena raskladki\nzameni browser na zen\nterminal na kitty\nda, zameni na mod+d\nmojno li perepeshatsa mejdu workspace vverx vniz na mod + j/k?","ts":1795303609918,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"нужно уменьшить скругление плиток окон приложений, уменьшить отступ со всех сторон в 2 раза\n давай замени mod + d на mod + space\nworspace давай второй вариант","ts":1795303798139,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Добавь общую прозрачность окнам","ts":1795303851611,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"давай чуууть меньше прозрачность","ts":1795303879537,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"есть ли возможность переключения между кнопками в окнах и их пролистывание в стиле vim?","ts":1795303934341,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"что там сейчас по перемещению окон, плавающим окнам и тд","ts":1795304113433,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"как сделать эти сочетания более интуитивными","ts":1795304494263,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"по поводу тайлинга - да, давай эту схему\nпо поводу float - да, давай","ts":1795304722837,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"мне кажется у нас остались старые дубликаты сочетаний, давай уберем их","ts":1795304978632,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"у нас занято mod + v? Если нет, давай сделам на это переключение фокуса между float и тайлингом","ts":1795305036277,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"какие еще клавиши стоит рассмотреть?\nчто делает mod + w?","ts":1795305110593,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"делай пункт 5","ts":1795305223617,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"делай коммит, что niri и noctalia настроены (сделай подробное сообщение)","ts":1795305296693,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"какое сочетание для открытия уведомлений в noctalia\nкакое сочетания чтобы создать новое окно (вкладку?) активной программы","ts":1795305385351,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"да, давай\nдобавь эти изменения внутрь предыдущего коммита\nКакие настройки еще остались?","ts":1795305492685,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"как менять масштаб? В mac было cmd +/-, работало в браузере, терминале и тд","ts":1795305643562,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"как открыть поиск","ts":1795305764489,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"в niri/noctlia нет поиска по файлам и тд,типо spotlight на mac?","ts":1795305807014,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"давай к настройкам kitty (alacritty будем приводить к kitty)","ts":1795305917379,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"1 давай\n2 да\n3 установи\n4 убери из niri, отдай kitty\n5 да, но оставь шрифты, которые там указан","ts":1795306120228,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"двай дальше, мы настроили в kitty окна и вкладки базово\nчто там по переименованию, перемещению, изменению размера","ts":1795306345819,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"как вместо стрелок добавить hjkl\nнет, w - вкладка, q - окно. Alacritty - по kitty","ts":1795306504940,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"как настройки kitty привести ближе к vim или более симантичными","ts":1795306542701,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"да, но вкладки оставь на , . как было","ts":1795306697125,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"приводи alacrytty к kitty","ts":1795306759109,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Добавь изменения niri в предыдущий коммит, остальное в новый с подробным описанием","ts":1795306850110,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"что у нас осталось по config","ts":1795306917406,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"что такое mimeapps?","ts":1795307044036,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"да, добавляй mimeapps и xdg","ts":1795307114444,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"коммить.\nдалее идем к nvim","ts":1795307169790,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"какие сочетания конфликтуют с окружением или терминалом\n\nЕсли таких нет, то слушаю рекомендации по улучшению","ts":1795307330174,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Также проверь сочетания для плагинов","ts":1795307343506,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"1 да\n2 да (отметь сделать так же в macos)\n3 в чем проблема, дай пример","ts":1795307578022,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"давай на C-k","ts":1795307726903,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"какие еще предложения","ts":1795307734112,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"3 да\n5 д\nподумай над тем, какие маппинги может стоит поменять местами или что-то в этом роде\nДобавь запись в целом проверить конфиги кеймапов в macos, чтобы улучшить, где можно и сделать что-то более похожее на текущее","ts":1795307921964,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"3 да\nделай коммит\nпрочитай наш лог, все ли там необходимо или накопились повторения","ts":1795308146313,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"просто актуализируй лог","ts":1795308227930,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"сделай коммит, потом переименуй origin в Backups\nСравни эту ветку и macos, что там по журналу мы хотели изменить, также внеси свои предложения","ts":1795308382385,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"делай, но 7 не нужно\nчто значит поставить тег?\nизменения нужны именно в ту ветку\nДа, нужно максимально перенести логику с поправко на то, какие кеймапы на mace. Косаемо приложений - можешь сделать некоторые вывод по файлам в ветке, что там стоит","ts":1795308658205,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"1. Нужно настроить tmux. В для linux и для macos\n2. Можешь ли настроить aerospace похожим образом как сейчас niri? Единственное, cmd+ space там занят raycast\n3. можно ли настроить расскладку mac похожим образом, по тиму cmd - как у нас mod и тд?","ts":1795308929351,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"настройки tmux остались vim-like? Есть ли конфликты? Будет ли работать в kitty и alackritty? (linux)\nТе же вопросы и для macos","ts":1795309246846,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"2 да\nТы предлагал до этго схему настройки aerospace. Еще раз, в чем там проблема","ts":1795309416461,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"последние коммиты по tmux, сделай из них один","ts":1795309530145,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"что у нас осталось по плану","ts":1795309587220,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"переноси zsh фиксы на mac и коммить","ts":1795309682594,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/rename","ts":1795310248455,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/rename Донастройка niri + noctalia","ts":1795310276673,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1795310298872,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"ознакомься с /home/weed/Documents/ForSys/Backup/doc/2026-11-21-pereezd-macos-cachyos-niri-noctalia.md","ts":1795310340727,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1795310346059,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"можешь ли ты создать картинку карты кеймапов для наших приложений?\nЕсли да, то давай подумаем как их сгруппировать","ts":1795310383412,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"да, давай, но для каждой ветки свои файлы png\nсовмести wm и оболочку\nпусть там будут все сочетания, включая плагины\nподписи на русском","ts":1795310571313,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"карты должны быть для каждой смысловой темы, как ты предлогал, но совмести wm и оболочку","ts":1795310743368,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"1. Сделай изоюражения более квадратными, где это возможно\n2. Ты пропустил много в nvim. Я не вижу макросов и регистров и тд\n3. Пусть расцетка будет gruvbox dark\n4. Сделай одно демо на примере nvim, где будет не просто список по блокам, а больше пхоже на схему?","ts":1795311341735,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"схема неплоха, расширь ее, чтобы туда поместилось все из обычной карты","ts":1795311581719,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"я застейджил изменения, посмотри что я сделал, соедени все коммиты с картами в один и проделай то же для linux ветки","ts":1795311710804,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1795311775019,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"При запуске системы у меня открывается не очень красивое окно выбора пользователя, можно ли сделат так, чтобы запускался сразу мой с noctalia локом скрина?","ts":1795311828420,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"посмотри вету min в репозитории. Это уменьшенная версия macos. Какие полезые изменения, сделанные нами, мы можем перенести туда\nТакже проверь, она скорее всего изначалдьно может отставать","ts":1795312003449,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"1,2,3 да\n.zshrc \nделай, коммить ( опиши что обновили) и пуш","ts":1795312239937,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"добавь это в backup, добавь readmi в .config/niri о том что это и как работает, зачем ставить, закоммить\nпроверь, что работает","ts":1795312469520,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"удали soso_key-map из всех трех веток и закомить\n2. Окно включилось\n3. Попросило доп пароль после входа","ts":1795312960874,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"да, но опиши readme так, чтобы было понятно что и как делать при переустановке","ts":1795313595997,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"1. Объедини два послежних коммита и их поисание\n2. Сделай так, чтобы kitty не отправлял уведомления dsh tui, так как они спорят с плагином уведомлений","ts":1795313725385,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Напомни, какое сочетание клавиш для открытия буфера обмена noctalia и какое для визуального выделения и копирования в kitty (там вроде плагин был какой-то?)\nИ посмотри, я вноисл изменения в репозиторий на другом пк и сейчас не могу их скачать. Как исправить?","ts":1795601862231,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Про буфер для нокталии - да, давай, но пока не коммить и не пуш\nПро кнопки для kitty - какие на маке? Разве мы не приводили к чему-то одинаковому?","ts":1795602149974,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"можем заменить на ctrl+shift+e, чтобы было больше похоже как на маке или это сочетание занято?","ts":1795602278831,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"что там сейчас с вертикальным и горизонтальным разделением, можем ли мы оставить свои модификаторы но выбрать те же клавиши, что на мак?\nИ еще, последний коммит ты запушил, что ты там делал?\nи почини ветку macos тоже","ts":1795602553986,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"ctrl + shift + adl + d дергает\nубери последний коммит, я не хочу вносить те живиые изменения в ветку, я об этом не просил\nТо с чем работали сегодня - остается пока что в отслеживаемом, но не коммитим","ts":1795602881534,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"страховочные удаляй и проверь карту раскладки (картинку) на соответствие, если что не сходится - поправь и обнови (но я хочу, чтобы общий вид остался прежним!)","ts":1795603091718,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Можно ли добавить рабочие столы не только на цифры, но и на буквы? Как у меня было в aerospace на mac","ts":1795603702176,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/permission","ts":1795604058889,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Разработай гайд по передаче файлов между mac и linux (в том числе мой вариант с cachy os + niri + noctalia), на основе приложений localsend и croc. Разбери варианты в лоакльной сети и через интернет.\nГайд должен быть понятным и самодостаточным.\nЕсли есть вопросы и предложения - спрашивай\n\nЭто будут файлы для волта obisidan.\nСтруктура должна быть следующая -\nФайл темы передачи в данном сценарии\nфайл гайд по croc\nфайл гайд по localsend","ts":1795604067420,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"отбъясни сначала подробнее проблему с примерами","ts":1795604205031,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"мне нужно два стола O и D именно в таком порядке. Какие есть варианты?","ts":1795604502807,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Можем лы мы сделать O D постоянные, а чтобы цифровые были после них как сейчас есть?","ts":1795604651422,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"стой, я думал, что O D будут постоянно светится, даже если пустые\nИ не нужно было менять другие сочетания клавиш, верни клавиши как были\nЯ думал ты добавишь для этих двух столов другое сочетание","ts":1795604904459,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"верни все как было, до того как мы полезли в столы","ts":1795604953187,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"про какие настройки noctalia-state ты говоришь, что мы там меняли сейчс","ts":1795605088755,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"убери и предложи текст для коммита","ts":1795605128810,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"давай коротки вариант и пуш на сервер","ts":1795605168877,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1795605349301,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"у меня в /agentview две эти сессии, можешь убрать лишнюю?","ts":1795605404989,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1795605406576,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Мы с тобой делали фикс для kitty, чтобы он не показывал уведомления dsh-tui, сделай такйже для mac в ветке macos","ts":1795605525460,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"что за md файл в documents","ts":1795607224663,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"просто удали","ts":1795607310305,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1795607526077,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/session-delete","ts":1795607681806,"project":"/home/weed/Documents/Obsidian"}
+{"text":"Мы создали три файла гайда по переносу файлов между двумя пк, они лежат в 00-SORT, позже я сам перенесу их в 05-SYS.\nОзнакомься со структурой Obsidian и файлом 00-do_Obsidian.\n\nИзучив три файла гайда, скажи, есть ли заметки в 05 с которыми они пересекаются? Есть ли смысл выносить информацию в другие заметки? Какие предложения? Пока что сам ничего не делай","ts":1795607848251,"project":"/home/weed/Documents/Obsidian"}
+{"text":"p0 - 1 да\np1 - 6 да\n7 - объясни\n8 - да\n9 - да\np2 - 11 объясни\n12 - покажи что имеешь ввиду\n13 - объясни и покажи","ts":1795608493939,"project":"/home/weed/Documents/Obsidian"}
+{"text":"У меня выключали свет, проверь, на чем реально остановились и продолжи","ts":1795610337776,"project":"/home/weed/Documents/Obsidian"}
+{"text":"/agentview","ts":1795733485383,"project":"/home/weed/Documents/Obsidian"}
+{"text":"испрользуя данные этой и соседней сессии c такой же рабочей директорией, найди в волте obsidian dayli за 25 и 26 число, заполни в них секцию git. За основу возьми другие daily заметки. Секция git должна иметь идентичные текст с коммитами за тот день. \nПосле предложи для каждой заметки наполнение в раздел \"Полезного за сегодня\", но пока сам не заполняй","ts":1795718493205,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"хорошо, добавляй\nСделай daily и заполни git блоки для соответствующих дат, начиная с коммита 8a9f885","ts":1795718782097,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1795718898365,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/permission","ts":1795729490018,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"У меня есть свой cкилл, который помогает с обновлением dsh-update-skill. Я хочу добавить в него новую функцию. Исходник скила лежит в директории Documents/ForSys/Backup... \nЯ хочу добавить в него функционал. Мне нужно, чтобы после каждого обновления, он создавал/заменял/переписывал файл в директории doc там. В нем необходимо указывать все версии до и после обновления (текущего и предыдущего( на один назад)).\nЕсли такой директории (backup/doc) нет, то предложил сохранить в backup (если она есть), а если нет - в answers, куда сохраняет скилл md-answer\nПредложи состав файла и после мы отредактируем скилл. Файл должен мы в .md и подходить для хранилища обсидиан. Обязательное условие проперти:\ntype - backup","ts":1795730061363,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1795730253080,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Сейчас работаем в ветке linux, в конце спросишь, переносить ли в macos.\nПриоритет - ~/Documents/ForSys/Backup/doc/. Если нет - спросить: в Backup или в answer.\nИмя файла - подходит.\nСтруктура - да, но без заметки в конце\nв tags - только sys\nнасчет created и updated - посмотри, какие аналоги уже есть в хранилище обсидиан\n\nСкилл изначально писался на mac. Посмотри, возникнут ли проблемы при использовании на linux.","ts":1795730761769,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1795730765434,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/permission","ts":1795731326286,"project":"/home/weed/.config/nvim"}
+{"text":"Мы с агентом когда-то разроботали фичу (плагин, функцию?) Чтобы Nvim запоминал русскую раскладку при выходе из режима insert, включал английскую, а при входе в insert снова - опять русскую. Разберись, как это устроено сейчас.\nВсе конечно работает, но мне бы хотелось, чтобы в режиме insert при русской расскладке, при нажатии ctrl+с он выходил в normal, как при английской при нажатии ctrl+c. \nПредложи, какие есть варианты. Для меня очень важно сохранять текущую структуру и логику конфига nvim и полноту комментариев внутри, в том числе в местах подключений.","ts":1795731508762,"project":"/home/weed/.config/nvim"}
+{"text":"подожди, вернись к тому моментку, когда ты задал вопрос, я закрыл случчайно\nи что за DSH_UPDATE_DOC_DIR\nПосле того как отвечу - делаем версию linux, устанавливаем, коммитим, но не пушим\nПосле делаем соответсвтующее обновления для ветки macos, но помним, что она используется на mac\n\nИ в самом конце - проверяем все мои скилы и плагины на подобные ошибки (писались под мак, на linux не так). Узнать их можно так - их исходники лежат в Backup в одном месте","ts":1795731795139,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Расскажи просто, но подроюно про В вариант. Отдельно коротко укажи недостатки","ts":1795732061311,"project":"/home/weed/.config/nvim"}
+{"text":"для ветки linux совмести два коммита в один","ts":1795732141809,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"что мы сделали и что осталось","ts":1795732166176,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"для ветки linux приведи в то состояние, как если бы изначально было под линукс\nПроверь, что мы установили свежие версии этих плагигнов/склиов\nзапуш и linux и mac\nСовмести коммиты за сегодня для каждой из веток","ts":1795732330530,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Что такое insertleave и почему ты предлагаешь починить и обычное ctrl+c на английском?","ts":1795732482284,"project":"/home/weed/.config/nvim"}
+{"text":"ты советуешь сделать ctrl+c и ctrl+с как нажатие esc?","ts":1795732645985,"project":"/home/weed/.config/nvim"}
+{"text":"проверь правилность описания функци в ветке min (zsh_MyFunctions)","ts":1795732815647,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"просто в английской я всегда выхожу из insert нажимая ctrl+c и не понимаю в чем разница по сравнению с esc","ts":1795732868225,"project":"/home/weed/.config/nvim"}
+{"text":"можем ли мы сделать ctrl+c и ctrl+с как esc, а esc как англ ctrl+c? Для удобства","ts":1795732983900,"project":"/home/weed/.config/nvim"}
+{"text":"для diff, unload и backup - в описании должны быть те компоненты, которые действительно поддерживаются\nПокажи, что нужно удалить и что заменить","ts":1795733098433,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"так, ладно\nкакой ты предлогал лучший вариант для ctrl+с?","ts":1795733238842,"project":"/home/weed/.config/nvim"}
+{"text":"хорошо, делай, коммить и пуш\nПотом переключись на linux","ts":1795733288223,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"делай","ts":1795733404938,"project":"/home/weed/.config/nvim"}
+{"text":"/agentview","ts":1795733500924,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/permission","ts":1795733629871,"project":"/home/weed/.config/nvim"}
+{"text":"Теперь внеси соответствубщие изменения в ForSys/Backup в соответстующий бэкап конфига для ветки linux\nКоммить и заупш\nПосле перенси новые изменения в ветки macos и min, но учти, что эти ветки для mac, так что изменения должны быть совместимы.\nЗакоммить и запуш\nПосле вернись на ветку linux","ts":1795733726366,"project":"/home/weed/.config/nvim"}
+{"text":"напомни, куда ты сейчас положил изменения","ts":1795733890706,"project":"/home/weed/.config/nvim"}
+{"text":"/permission","ts":1795733895556,"project":"/home/weed/.config/nvim"}
+{"text":"Обнови вчерашний и создай сегодняшний daily по той же схеме","ts":1795733924878,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1795733927022,"project":"/home/weed/.config/nvim"}
+{"text":"Что нам осталось настроить по железу? Предложи\nТочно могу сказать, что необходимо настроить монитор, как минимум, сменить герцовку\nИ расскажи про бэкап настроек noctalia, почему там два файла и чем они различаются","ts":1795734153165,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"1 делай. Это будет в backup? Или лучше пропустить?\n3 расскажи про сломанный","ts":1795734508734,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"расскажи про обертку syspy","ts":1795734662353,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Добавь в описание функции diff, unload, backup про niri - что могут бымть специфичные машинные функции (или как ты там это назвал)\nИ если необходимо - для noctalia и чего там надо","ts":1795734816772,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"сделай как ты предлагал syspy, добавь внутрь комментарии, а также -h и --help, в котором опиши для чего, когда работает, когда нет и подводные камни. Добавь в репозиторий\nЗакоить это все одним коммитом, запуш и обнови daily","ts":1795735080457,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"ты не забываешь писать в файл в doc?\nЕсли забыл, допиши что не хвататет и проверь на некатуальные ненужные записи","ts":1795735260996,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"запиши в предыдущий коммит с пометкой с какого коммита он был устаревшим и что сейчас актуален\nпотом проверь функцию diff_my... она пишет, что nvim различается, но при diff_mySysFile diff nvim пишет, что ращличий нет","ts":1795735526446,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"будет ли такая же проблема в других двух ветках?\nПроверь остальные мои функции на подобную ошибку","ts":1795735712984,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"как правильно делать бэкап нокталия?\nПосмотри файлы в config noctalia. Там сейчас появилось два файла, в конце названия которых есть цыфра 1\nГде еще лежат конфиги\nЧто сохранено в хранилище (backup) и что копируют мои фукнкции","ts":1795971857791,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"в pictures есть скриншот того, что накталия предлагает сохранять, посмотри и скажи чтои зачем выбирать","ts":1795972177469,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"почему config.toml такой маленькй, а бэкап, даже объедененный - большой","ts":1795972298458,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"смотри, задача - оставить в .config только нужные файлы\nКакие это будут?\nИ правильно ли понял, что в .config файл не меняется? Т.е. там только то, что я наишу сам, а в .local - то, что через gui? Что будет, если они будут друг другу противоречить?","ts":1795972520691,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Не пойму, зачем тогда .config noctalia, если действующие настройки в .local","ts":1795973170244,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"итак, мне сейчас лучше в .config удалить все, создать туда бэкап, тот что рекомендуем noctalia, а в backup скопировать этот и тот, что редактируется в gui?","ts":1795973330518,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Давай по порядку\nСначала, давай удалим из .config и сделаем там файл, который ты предлогал\nОбъясни, что туда стоит перенести и почему только это","ts":1795973608677,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"в бэкап пока ничего не добавляй, просто сотри их\nТеперб разбираемся с тем, что лежит в .local\nИ зачем делать бэкап через gui нокталия, если можно просто взять из .local","ts":1795973819080,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"давай так.\nСделай свежий бэкап в backup\nstorage.key пропускаем\nБэкап через гуи я сделал, он лежит в my_files\nОбнови описание в моих функциях, касаемо noctalia\nСразу в системе и в backup","ts":1795974872493,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"не забывай обновлять файл в doc","ts":1795974917900,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"По описанию в моих функциях, я хочу, чтобы там была отражена разница в этих терх файлах\nТакже, если можно, добавь описание комментарием в noctalia-config.toml","ts":1795975142289,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"мы с тобой уже редактировали назначения клавиш\nесть ли свободные варианты для вкладок noctalia:\nменю звука\nМеню мониторинга  системы\nМеню вайфай\nВажность идет по порядку\n\nТакже, хотелось бы, чтобы работали кнопки ф8, 9, 10 - звук меньше, больше, мут с клаиватуры\nМеню блютус","ts":1795975428602,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Давай еще добавим ф5 - старт-пауза, ф6,7 - назад вперед\nПо поводу mod+shift\nПосмотри, какие сочетания остались просто mod+shift у центра noctalia. Как минимум mod + n\nСтоит сделать более одинаково или оставить?","ts":1795975772946,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"обнови бэкапы ( тот что через гуи сделаю сам, если у тебя нет возхможности)\nОбнови картинки keymap, но я хочу, чтобы визуально все осталось как было, только добавились или изменились сочетания","ts":1795976004790,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Да, включи в коммит\nДа, делай два коммита и пуш","ts":1795976555171,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Да, давай","ts":1795976606131,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1795976712654,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"ls","ts":1796311777900}
+{"text":"Помоги мне разобраться, что за дот файлы и директории у меня в home, чему и кому они принадлежат","ts":1796311815726,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1796311830377,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"да, давай в заметку в answer","ts":1796312057261,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1796459553042,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/session-delete","ts":1796459557404,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1796459564274,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/session-delete","ts":1796459580424}
+{"text":"/agentview","ts":1796459592082,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Можешь ли ты указать, к какими программам или при установке каких они появились? Можешь почитать системные логи\nЕсли да, выдай мне тут коротко и обнови в файле ответа\nОсобенно инетресны папки bun, cargo, nv, pki\n\nПосле - расскади мне коротко про древу файлов системы (коротко здесь и подробно - в новом файле в answers). Начиная с корня - /\nКакие папки для чего, что там лежит и тд","ts":1796459745567,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Уточни во втором файле косаемо монтирования дисков, а также различие между схожими по названию или значению папками в корне и в /home\nЖелательно приведи пример с программами, почему именно там","ts":1796461098463,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"При нажатии mod + Q у нас закрывается окно, но не процесс, верно?\nМожем ли мы сделать так, чтобы закрывался процесс?\nЯ бы хотел, чтобы на mod + q закрывался процесс, а на mod + w - окно.\nТекущую настройку mod + w - надо бы перенести.\n\nОтветь на вопрос, внеси предложения, но пока сам ничего не делай в конфигах\nТакже проверь актуальность файла в doc","ts":1796561430253,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"какие есть варианты для старого mod + w но без шифта? Кроме того, как сейчас пользоваться фукнкионалом mod + w, для чего оно нужно","ts":1796565595048,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"давай для старого mod + w сделаем mod + g\nМеняй бинды, делай скрипт, но не забудь в нем сделать необходимое пояснения\nКак понимаю, скрипт будет лежать в папке с моими zsh функциями?","ts":1796565776194,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"продолжай, но почему-то закрылось окно терминала с тобой","ts":1796565834189,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"да, давай\nНе забудь сделать сегодняшний daily в obsidian","ts":1796566088733,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Проверил, скрипт работает с telegram. Но при вызове на kitty, остальные окна остаются\nУточни, с чем именно работает скрипт в таком случае. Может оставим, а может придется поправить","ts":1796566407189,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"давай сделаем так, чтобы скрипт убивал все окна на mod + q. Ведь ожидается именно такое поведение, что приложение ПОЛНОСТЬЮ закроется, а для закрытия текущего окна уже есть mod + w.","ts":1796566596052,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Да, давай, но объедини с предыдущим коммитом","ts":1796566731223,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Можно ли и как сделать, чтобы на mod + e открывался не nautilus, а kitty + yazi","ts":1796600138516,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"давай сделаем так, чтобы на mod + e открывался kitty + yazi в ~/ (home), а на mod + shift + e nautilus","ts":1796600276146,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"удали zed (но объясни потом, что это было)\nЗапуш\nДобавь в daily, но предыдущего дня, а не сегодняшнего","ts":1796600468021,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Я пользуюсь программой btop. У меня обычно открыто 4 плитки в нем. Когда я закрываю 2 или 3 и быстро начинаю нажимать клавиши перемещения по списку процессов (h, j, k, l) то он закрывается с ошибкой. Проверь логи, скажи, в чем проблема","ts":1796745032795,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1796745331722,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Вчера у меня был открыт steam, happ и игра. При закрытии игры через mod + q, закрылась не только игра, но и happ, steam. Почему?","ts":1796745386637,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Продумай подробнее второй и третий вариант, но для второго нужно сделать так, чтобы приложения по типу steam также закрывались корректно значеннию сочетания mod+q","ts":1796745627625,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1796745790481,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"1. Мне нужно, чтобы если выполнилось mod + w вместо mod + q из-за защиты ограничения (пункт 4), то всплывало уведомление об этом\n2. Насчет happ - должно умирать все что было запущено вместе с этим приложением. Помни симантику mod + q. Если в других пунктах будут опасения - скажешь. Если я не правильно понял happd - объясни\n3. Объясни ограничение WM_CLASS steam, не понял\nDaily за сегодняшнее число","ts":1796746074728,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"после закрыто только окно пусть будет добавлено \"(Mod+W)\", чтобы было понятнее.\nПодумай над тем, какие еще могут быть нюансы. Не ограничивай себя","ts":1796746354045,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Важно, чтобы если вместо mod+q выполнилось mod+w или есть подозрения о том, что закрыто не все - вылезало соответствующее уведомление с подсказкой\n1 делай\n2 какие предложения?\n3 делай\n4 предложения?\n5 верно, так и должно быть\n6, 7 - предложения?\n8 предложения?\n10 да, делай\n12 все в порядке\nСлей комиты за сегодня в один, новых пока не делай","ts":1796746784436,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"2 отсавить текущий вариант с увеломлением\n4 первый вариант\n6 какой считаешь лучшим и почему?\n7 что посоветуешь и почему?\n8 что посоветуешь?\nпо краям - \n1 ок\n2 что посоветуешь?\n3 ок\n4 да, так и должно быть","ts":1796747173896,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"6 делай, но помни, что в спорных ситуациях -обязано быть уведомление\n7 делай, помни про уведомление, если под вопросом\n8 делай","ts":1796747351042,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"проверь актуальность Doc и daily, сделай коммит и пуш, но за сегодня все должно быть в одном коммите","ts":1796747535460,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"пройдись по daily, добаь везде где есть упоминание noctalia или niri тег sys/noctalia или sys/niri соответсвтенно.\nПроверь do_Obsidian на актуальность перечисленных там проперти, покажи что не схродится, но пока не меняй этот файл","ts":1796747711908,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Обнови цифры по перечислению, добавь туда два наших новых тега\nСкажи, что косаемо тегов есть в скилле md-answer","ts":1796747954828,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Я установил nvlc. Если не очень понятно что это, можешь посмотреть в логах\nВопрос следующий, можно ли поменять в нем навигацию на vim подобную?","ts":1796808301867,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/balance","ts":1796808305313,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Расскажи коротко про mpv. Можно ли его запускать в терминале","ts":1796808461406,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Я поставил mpv, требуется следующее -\n1. Стереть все что я поставил по vlc\n2. Настроить конфиг mpv\n3. Обновить мои zsh функции и описание, пусть mpv конфиг тоже копируется. Стиль - как в функции\n4. Обновить файл App по тому же принципу, как там записаны приложения (после покажешь, как и куда вписал)\n5. Добавить mpv в конфиг niri/noctalia как проигрывать для видео и музыки (уточни, что и как отображается в трее noctalia, чтобы мы ничего не сломали)\n6. Обновить копирты\n7. Составить Daily за сегодня\n8. Перепроверка сделанного и соответсвтие критериям, которые я описал\nСделать коммит, но не пушить","ts":1796808791088,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"напомнаю, что в app мы указываем пакетник по определенному правилу\nПеречитай начало файла и поправь\nУточни про проблему с noctalia, я не очень понял","ts":1796809431756,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Проанализируй курс по пути 05-SYS/Python/Python_course на наличие излишних ссылок между файлами для хранилища obsidian, так как из-за этого страдает наглядность графа\nНичего сам не делай, пока только сам посмотри, предложи варианты на примерах","ts":1796819774641,"project":"/home/weed/Documents/Obsidian"}
+{"text":"Так, объясни подробней, что ты предлагаешь","ts":1796821824037,"project":"/home/weed/Documents/Obsidian"}
+{"text":"Объясни на примере шак 2 и 4\nбэкап в треш","ts":1796822155097,"project":"/home/weed/Documents/Obsidian"}
+{"text":"Делай\nНо убедись, что не пострадает смысл курса, а также удобство его прохождения и поиска в нем ифнормации по необходимости","ts":1796822304642,"project":"/home/weed/Documents/Obsidian"}
+{"text":"в папке с картинками найди скриншот того, как сейчас выглядит область графа с курсом в Obsidian","ts":1796822841266,"project":"/home/weed/Documents/Obsidian"}
+{"text":"У меня есть гайд по ZSH в 05-SYS/Shell/ZSH/zshSkript/\nМне кажется, что тот курс, рассчитаный на новчика, тааковым не является. Недостаточно вводной информации для только прешедшего человека. Особенно, m01 и m02. Что думаешь? \nК примеру, уделяется мало внимания синтаксису","ts":1797001719241,"project":"/home/weed/Documents/Obsidian"}
+{"text":"Меня не волнуют затраты, меня волнует полезность, понятность и безошибочность курса. Исходя из этого, что бы ты посоветовал сделать?","ts":1797001923397,"project":"/home/weed/Documents/Obsidian"}
+{"text":"Хорошо, делай\nГлавное - ничего не упустить и не потерять\nПроверить все сделанное также, как описано, что было проверено в курсе\nСделай бэкап курса в .trash в волте obsidian","ts":1797002199750,"project":"/home/weed/Documents/Obsidian"}
+{"text":"Проверь новый курс на полноту, чтобы мы ничего не упустили, а также чтобы все примеры кода работали\nПосле чего, отдельно:\nПосле просмотри курс и реши, стал ли он теперь последовательным, понятным и исчерпывающим. Как сделаешь вывод - сообщи, там решим, что делать","ts":1797004535707,"project":"/home/weed/Documents/Obsidian"}
+{"text":"Делай все","ts":1797005074991,"project":"/home/weed/Documents/Obsidian"}
+{"text":"/agentview","ts":1797008552745,"project":"/home/weed/Documents/Obsidian"}
+{"text":"Где в курсе объясняется, зачем писать в начале #!/bin/zsh, а также косаемо расширений файлов и прав доступа (+ на исполнение)?\nвот я сейчас на m01, тут уже есть в начале #!/bin/zsh, но то ли я пропустил, то ли не объяснили зачем","ts":1797011006375,"project":"/home/weed/Documents/Obsidian"}
+{"text":"/permission","ts":1797241844212,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"У меня есть беспроводные наушники, в списке bluetuth они подписаны как deespi-D35\nПериодически, я не могу к ним подклоючится. Не помогает забыть устройство и подключиться заново\nТакже это бывает с моими galaxy buds\nПроверь, в чем может быть проблема","ts":1797241908642,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"давай коротко, в чем проблема и как лечить","ts":1797242070275,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"сделай короткую выжимку проблемы и сохрани в файл в папке answer","ts":1797242166079,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/agentview","ts":1797242203163,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"У меня вылезла не очень приятная проблема косаемо bluetuth, описание в папке с ответами, проверь\nУочню, что в данный момент система стоит на стационарном пк и профили энергосбережения бессмысленны","ts":1797242253436,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"напомни, что там предлогалось сделать и почему","ts":1797242350741,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"объясни, с чем и как мы  будем работать в каждом из вариантов","ts":1797242464768,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Расскажи подробно про В вариант, а именно, как запустить и потребуются ли потом ручное включение","ts":1797242743650,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Давай так. Делаем этот вариант\nПосле - запускаем\nСоздаем daily за сегодняшний день\nОбновляем наш файл-лог (напомни, как он называется и где он)\nДобавляем описание проблемы, что сделали. Описываем проблемма в данной связке железа или нет. Насколько подходит для системы на десктопе или ноутбуке. Должно быть описание, которое объяснит почему именно так, при каком сочетании по / железо может повторится. Можно ли сделать так же на новой машине или там будет своя специфика. Кладем этот файл в репозиторий в doc.\nСкрипт и файл с кодом (если требуется ручная вставка фрагмента куда-то) в my_files/FIX/\"название_проблемы\"/ , также кладем туда симлинк на файл-опсиание в doc и называем его readme\nПока не пушим, только коммитим\n\nПосле всего, проверь наш лог файл на дубли и устаревшую информацию","ts":1797243091950,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"если я правильно понял, install.sh делает все сам\nЕсть ли там проверка на то, если будет другая система, другие компоненты и тд?","ts":1797243362999,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Да, давай\nМне нужно, чтобы он, после проверки окружения и путей, выдавал ошибку, что не так и закрывался","ts":1797243467385,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/permission","ts":1797263595814,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Можешь ли ты разобраться в причине краша игры X4 Foundation? Я так подозреваю, дело в модах\nНайти бы виновника ( я пытлася загрузить сейв, в котором модов не было. Новую игру начинать не пробовал)","ts":1797263639899,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"я вроде отключил этот мод, игра снова упала\nпроверь что на этот раз","ts":1797264707868,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"распакуй и потом я попробую снова","ts":1797264871587,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"Почти каждый раз при перезапуске пк, игра докачивает шейдеры ( примерно 3гб). Посмотри, почему так и что с этим можно сделать\nСам пока ничего не делай","ts":1797515249883,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/dsh-update","ts":1797593221253}
+{"text":"в ветке macos в backups лежат бэкапы уже обновленного dsh с macos\nПосмотри какие версии там, выполни обновление","ts":1797593424930,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/model","ts":1797593571254,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"мы на linux и у нас есть соответсвующая ветка linux, однако в ветке macos были обновлены наши кастомные плагины и скиллы под новые реаллии новых версий ядра и tui. Посмотри, что было изменено. Сделай то же самое в нашей ветке, проверь и примени к рабочему. Но учти, что мы на другой системе и слепо копировать изменения не вариант","ts":1797593971704,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"/model","ts":1797594200774,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"напомни, создает ли скилл dsh-update каике-либо doc файлы\nсоздай daily в обсидина за сегодня, на основе соседних\nОбнови бэкап dsh, старый удали","ts":1797594281093,"project":"/home/weed/Documents/ForSys/DSH"}
+{"text":"пусть они создаются в подпапке /doc/DSH. Странно, скилл на macos не создал ничего в той ветке, посмотри, почему это могло быть","ts":1797594479622,"project":"/home/weed/Documents/ForSys/DSH"}
