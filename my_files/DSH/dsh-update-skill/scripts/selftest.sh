@@ -49,10 +49,10 @@ for f in util.mjs collect.mjs check.mjs checks.mjs compare.mjs doc.mjs; do
 done
 [ -x "$LIB_DIR/doc.sh" ] && ok "есть scripts/doc.sh" || bad "нет исполняемого scripts/doc.sh"
 
-if have sha256sum; then
-  ok "sha256sum есть"
+if have sha256sum || have shasum; then
+  ok "sha256: $(if have sha256sum; then printf 'sha256sum'; else printf 'shasum -a 256'; fi)"
 else
-  bad "нет sha256sum — снимок не проверить"
+  bad "нет sha256sum/shasum — снимок не проверить"
 fi
 
 if have script; then

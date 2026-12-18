@@ -4,7 +4,8 @@
  * plugin only peers on `@deepseek-ai/cordis` and `@deepseek-ai/schemastery`,
  * and the shapes here were transcribed from the installed runtime's `.d.ts`
  * files (dsh-session, dsh-user-approval, dsh-user-questions, dsh-llm,
- * dsh-agent) for DSH 0.2.0-rc.2. Runtime access is defensive everywhere.
+ * dsh-agent) for DSH 0.2.0-rc.2 and re-checked against 0.3.0-rc.2.
+ * Runtime access is defensive everywhere.
  *
  * Sources of truth in the runtime:
  * - `dsh-session/lib/types/types.d.ts` → SessionEventMap, SessionHeader

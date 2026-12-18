@@ -118,10 +118,12 @@ smoke_tui() {
   local p=$1 out err pid alive broken
   out="$outdir/smoke-$p.out"
   err="$outdir/smoke-$p.err"
-  if have script; then
-    script -q -c "dsh --profile $p" /dev/null >"$out" 2>"$err" &
-  else
+  if ! have script; then
     dsh --profile "$p" >"$out" 2>"$err" &
+  elif [ "$(uname -s)" = "Darwin" ]; then
+    script -q /dev/null dsh --profile "$p" >"$out" 2>"$err" &
+  else
+    script -q -c "dsh --profile $p" /dev/null >"$out" 2>"$err" &
   fi
   pid=$!
   sleep 10

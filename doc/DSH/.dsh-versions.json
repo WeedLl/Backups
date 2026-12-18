@@ -1,0 +1,493 @@
+{
+  "format": "dsh-update-doc/1",
+  "createdAt": "2026-12-18",
+  "runs": [
+    {
+      "at": "2026-12-18T14:35:06+03:00",
+      "kind": "update",
+      "snapshot": "/home/weed/.dsh/updates/snapshots/20261218-143054-pre-apply-143054",
+      "before": {
+        "core": {
+          "version": "0.2.2-rc.5",
+          "installMethod": "npm-global",
+          "installDir": "/home/weed/.local/lib/node_modules/@deepseek-ai/dsh"
+        },
+        "profiles": {
+          "headless": {
+            "tui": null,
+            "deps": {
+              "dsh-session-alerts": {
+                "installed": "1.0.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-alerts-plagin",
+                "kind": "file"
+              }
+            }
+          },
+          "tui": {
+            "tui": {
+              "version": "0.20.2",
+              "peerCore": "^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5"
+            },
+            "deps": {
+              "@deepseek-harness-tui/dsh-tui": {
+                "installed": "0.20.2",
+                "spec": "^0.20.2",
+                "kind": "registry"
+              },
+              "dsh-fact-check": {
+                "installed": "1.5.2",
+                "spec": "1.5.2",
+                "kind": "registry"
+              },
+              "dsh-session-alerts": {
+                "installed": "1.0.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-alerts-plagin",
+                "kind": "file"
+              },
+              "dsh-session-delete": {
+                "installed": "0.2.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-delete-plagin",
+                "kind": "file"
+              },
+              "dsh-tui-workspace-sidebar": {
+                "installed": "0.1.5",
+                "spec": "0.1.5",
+                "kind": "registry"
+              }
+            }
+          },
+          "web": {
+            "tui": null,
+            "deps": {
+              "@geecraft23/dsh-token-usage": {
+                "installed": "0.3.0",
+                "spec": "~0.3.0",
+                "kind": "registry"
+              },
+              "dsh-at-file": {
+                "installed": "0.6.3",
+                "spec": "https://github.com/omdsh-dev/dsh-at-file/archive/refs/tags/v0.6.3.tar.gz",
+                "kind": "url"
+              },
+              "dsh-composer-markdown": {
+                "installed": "0.1.4",
+                "spec": "^0.1.4",
+                "kind": "registry"
+              },
+              "dsh-context": {
+                "installed": "0.78.2",
+                "spec": "0.78.2",
+                "kind": "registry"
+              },
+              "dsh-cost-meter": {
+                "installed": "1.9.46",
+                "spec": "1.9.46",
+                "kind": "registry"
+              },
+              "dsh-ctl": {
+                "installed": "0.1.1",
+                "spec": "^0.1.1",
+                "kind": "registry"
+              },
+              "dsh-fact-check": {
+                "installed": "1.5.1",
+                "spec": "github:7starsseeker/dsh-fact-check",
+                "kind": "url"
+              },
+              "dsh-session-alerts": {
+                "installed": "1.0.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-alerts-plagin",
+                "kind": "file"
+              },
+              "dsh-session-recycle-bin": {
+                "installed": "0.5.0",
+                "spec": "^0.5.0",
+                "kind": "registry"
+              },
+              "dshmarket": {
+                "installed": "1.73.6",
+                "spec": "1.73.6",
+                "kind": "registry"
+              }
+            }
+          }
+        },
+        "env": {
+          "node": "v26.14.0",
+          "npm": "12.2.3",
+          "pnpm": "12.28.0"
+        }
+      },
+      "after": {
+        "core": {
+          "version": "0.3.0-rc.2",
+          "installMethod": "npm-global",
+          "installDir": "/home/weed/.local/lib/node_modules/@deepseek-ai/dsh"
+        },
+        "profiles": {
+          "headless": {
+            "tui": null,
+            "deps": {
+              "dsh-session-alerts": {
+                "installed": "1.0.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-alerts-plagin",
+                "kind": "file"
+              }
+            }
+          },
+          "tui": {
+            "tui": {
+              "version": "0.21.3",
+              "peerCore": "^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.2"
+            },
+            "deps": {
+              "@deepseek-harness-tui/dsh-tui": {
+                "installed": "0.21.3",
+                "spec": "0.21.3",
+                "kind": "registry"
+              },
+              "dsh-fact-check": {
+                "installed": "2.0.2",
+                "spec": "2.0.2",
+                "kind": "registry"
+              },
+              "dsh-session-alerts": {
+                "installed": "1.0.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-alerts-plagin",
+                "kind": "file"
+              },
+              "dsh-session-delete": {
+                "installed": "0.2.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-delete-plagin",
+                "kind": "file"
+              },
+              "dsh-tui-workspace-sidebar": {
+                "installed": "0.1.5",
+                "spec": "0.1.5",
+                "kind": "registry"
+              }
+            }
+          },
+          "web": {
+            "tui": null,
+            "deps": {
+              "@geecraft23/dsh-token-usage": {
+                "installed": "0.3.0",
+                "spec": "~0.3.0",
+                "kind": "registry"
+              },
+              "dsh-at-file": {
+                "installed": "0.6.3",
+                "spec": "https://github.com/omdsh-dev/dsh-at-file/archive/refs/tags/v0.6.3.tar.gz",
+                "kind": "url"
+              },
+              "dsh-composer-markdown": {
+                "installed": "0.1.4",
+                "spec": "^0.1.4",
+                "kind": "registry"
+              },
+              "dsh-context": {
+                "installed": "0.96.0",
+                "spec": "0.96.0",
+                "kind": "registry"
+              },
+              "dsh-cost-meter": {
+                "installed": "1.9.119",
+                "spec": "1.9.119",
+                "kind": "registry"
+              },
+              "dsh-ctl": {
+                "installed": "0.1.1",
+                "spec": "^0.1.1",
+                "kind": "registry"
+              },
+              "dsh-fact-check": {
+                "installed": "1.5.1",
+                "spec": "github:7starsseeker/dsh-fact-check",
+                "kind": "url"
+              },
+              "dsh-session-alerts": {
+                "installed": "1.0.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-alerts-plagin",
+                "kind": "file"
+              },
+              "dsh-session-recycle-bin": {
+                "installed": "0.5.0",
+                "spec": "^0.5.0",
+                "kind": "registry"
+              },
+              "dshmarket": {
+                "installed": "1.88.4",
+                "spec": "1.88.4",
+                "kind": "registry"
+              }
+            }
+          }
+        },
+        "env": {
+          "node": "v26.14.0",
+          "npm": "12.2.3",
+          "pnpm": "12.28.0"
+        }
+      },
+      "verify": {
+        "dir": "/home/weed/.dsh/updates/reports/verify-20261218-143505",
+        "fails": 0,
+        "warns": 4,
+        "oks": 10,
+        "skips": 0,
+        "errors": [],
+        "warnings": [
+          "tui: новое предупреждение: dsh: skipping profile bundle \"@deepseek-harness-tui/dsh-tui\": Error: Plugin @deepseek-harness-tui/dsh-tui@0.20.2 is incompatible with dsh 0.3.0-rc.2: requirements {\"@deepseek-ai/dsh-agent\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-agent-instructions\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-agent-preset-registry\":\"0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-app-boot\":\"0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-atomic-write\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-cmdline\":\"0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-commands\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-cordis-host-runner\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-deepseek-account\":\"0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-home-paths\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-host-webserver\":\"0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-http-proxy\":\"0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-launch-environment\":\"0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-llm\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-llm-pi-ai\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-persona\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-plugin-manager\":\"0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-ptc-runtime-node\":\"0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-scope\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-session\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-session-persistence-jsonl\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-settings\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-skill\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-storage\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-storage-domain\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-storage-json\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-system-prompt\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-terminal\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-terminal-bash\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-tool-ask-user\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-tool-bash-persistent\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-tool-cordis\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-tool-subagent\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-user-approval\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-user-questions\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-web-app\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\",\"@deepseek-ai/dsh-workspace\":\"^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5\"}. Running it may cause crashes or data loss. Update the plugin or install a plugin version compatible with this dsh runtime. To accept this risk explicitly, grant the exact-version exemption for @deepseek-harness-tui/dsh-tui@0.20.2 on dsh 0.3.0-rc.2 with `dsh plugin allow-version` or the plugin manager, then retry the installation or restart dsh. Exact-version exemption: not active.",
+          "global: dsh_backup не покрывает файлы TUI: agent-view-sessions.json, last-run.json, last-used.json, session-index.json, session-mounts.json, workspace-sidebar.json",
+          "global: вне dsh_backup: /home/weed/.dsh/storages",
+          "global: вне dsh_backup: /home/weed/.dsh/.credentials.yaml (только с -s)"
+        ]
+      },
+      "skipped": []
+    },
+    {
+      "at": "2026-12-18T14:36:05+03:00",
+      "kind": "update",
+      "snapshot": "/home/weed/.dsh/updates/snapshots/20261218-143054-pre-apply-143054",
+      "before": {
+        "core": {
+          "version": "0.2.2-rc.5",
+          "installMethod": "npm-global",
+          "installDir": "/home/weed/.local/lib/node_modules/@deepseek-ai/dsh"
+        },
+        "profiles": {
+          "headless": {
+            "tui": null,
+            "deps": {
+              "dsh-session-alerts": {
+                "installed": "1.0.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-alerts-plagin",
+                "kind": "file"
+              }
+            }
+          },
+          "tui": {
+            "tui": {
+              "version": "0.20.2",
+              "peerCore": "^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5"
+            },
+            "deps": {
+              "@deepseek-harness-tui/dsh-tui": {
+                "installed": "0.20.2",
+                "spec": "^0.20.2",
+                "kind": "registry"
+              },
+              "dsh-fact-check": {
+                "installed": "1.5.2",
+                "spec": "1.5.2",
+                "kind": "registry"
+              },
+              "dsh-session-alerts": {
+                "installed": "1.0.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-alerts-plagin",
+                "kind": "file"
+              },
+              "dsh-session-delete": {
+                "installed": "0.2.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-delete-plagin",
+                "kind": "file"
+              },
+              "dsh-tui-workspace-sidebar": {
+                "installed": "0.1.5",
+                "spec": "0.1.5",
+                "kind": "registry"
+              }
+            }
+          },
+          "web": {
+            "tui": null,
+            "deps": {
+              "@geecraft23/dsh-token-usage": {
+                "installed": "0.3.0",
+                "spec": "~0.3.0",
+                "kind": "registry"
+              },
+              "dsh-at-file": {
+                "installed": "0.6.3",
+                "spec": "https://github.com/omdsh-dev/dsh-at-file/archive/refs/tags/v0.6.3.tar.gz",
+                "kind": "url"
+              },
+              "dsh-composer-markdown": {
+                "installed": "0.1.4",
+                "spec": "^0.1.4",
+                "kind": "registry"
+              },
+              "dsh-context": {
+                "installed": "0.78.2",
+                "spec": "0.78.2",
+                "kind": "registry"
+              },
+              "dsh-cost-meter": {
+                "installed": "1.9.46",
+                "spec": "1.9.46",
+                "kind": "registry"
+              },
+              "dsh-ctl": {
+                "installed": "0.1.1",
+                "spec": "^0.1.1",
+                "kind": "registry"
+              },
+              "dsh-fact-check": {
+                "installed": "1.5.1",
+                "spec": "github:7starsseeker/dsh-fact-check",
+                "kind": "url"
+              },
+              "dsh-session-alerts": {
+                "installed": "1.0.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-alerts-plagin",
+                "kind": "file"
+              },
+              "dsh-session-recycle-bin": {
+                "installed": "0.5.0",
+                "spec": "^0.5.0",
+                "kind": "registry"
+              },
+              "dshmarket": {
+                "installed": "1.73.6",
+                "spec": "1.73.6",
+                "kind": "registry"
+              }
+            }
+          }
+        },
+        "env": {
+          "node": "v26.14.0",
+          "npm": "12.2.3",
+          "pnpm": "12.28.0"
+        }
+      },
+      "after": {
+        "core": {
+          "version": "0.3.0-rc.2",
+          "installMethod": "npm-global",
+          "installDir": "/home/weed/.local/lib/node_modules/@deepseek-ai/dsh"
+        },
+        "profiles": {
+          "headless": {
+            "tui": null,
+            "deps": {
+              "dsh-session-alerts": {
+                "installed": "1.0.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-alerts-plagin",
+                "kind": "file"
+              }
+            }
+          },
+          "tui": {
+            "tui": {
+              "version": "0.21.3",
+              "peerCore": "^0.1.0-rc.6 || ^0.1.1-rc.1 || 0.1.2-alpha.3 || 0.1.2-alpha.4 || 0.1.2-alpha.5 || 0.1.2-rc.1 || 0.1.3-alpha.2 || 0.1.5-alpha.1 || 0.1.5-alpha.2 || 0.1.5-rc.1 || 0.1.7-rc.1 || 0.1.7-rc.2 || 0.2.0-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.4 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.2"
+            },
+            "deps": {
+              "@deepseek-harness-tui/dsh-tui": {
+                "installed": "0.21.3",
+                "spec": "0.21.3",
+                "kind": "registry"
+              },
+              "dsh-fact-check": {
+                "installed": "2.0.2",
+                "spec": "2.0.2",
+                "kind": "registry"
+              },
+              "dsh-session-alerts": {
+                "installed": "1.0.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-alerts-plagin",
+                "kind": "file"
+              },
+              "dsh-session-delete": {
+                "installed": "0.2.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-delete-plagin",
+                "kind": "file"
+              },
+              "dsh-tui-workspace-sidebar": {
+                "installed": "0.1.5",
+                "spec": "0.1.5",
+                "kind": "registry"
+              }
+            }
+          },
+          "web": {
+            "tui": null,
+            "deps": {
+              "@geecraft23/dsh-token-usage": {
+                "installed": "0.3.0",
+                "spec": "~0.3.0",
+                "kind": "registry"
+              },
+              "dsh-at-file": {
+                "installed": "0.7.0",
+                "spec": "https://github.com/omdsh-dev/dsh-at-file/archive/refs/tags/v0.7.0.tar.gz",
+                "kind": "url"
+              },
+              "dsh-composer-markdown": {
+                "installed": "0.1.4",
+                "spec": "^0.1.4",
+                "kind": "registry"
+              },
+              "dsh-context": {
+                "installed": "0.96.0",
+                "spec": "0.96.0",
+                "kind": "registry"
+              },
+              "dsh-cost-meter": {
+                "installed": "1.9.119",
+                "spec": "1.9.119",
+                "kind": "registry"
+              },
+              "dsh-ctl": {
+                "installed": "0.1.1",
+                "spec": "^0.1.1",
+                "kind": "registry"
+              },
+              "dsh-fact-check": {
+                "installed": "1.5.1",
+                "spec": "github:7starsseeker/dsh-fact-check",
+                "kind": "url"
+              },
+              "dsh-session-alerts": {
+                "installed": "1.0.0",
+                "spec": "file:/home/weed/Documents/ForSys/Backup/my_files/DSH/dsh-session-alerts-plagin",
+                "kind": "file"
+              },
+              "dsh-session-recycle-bin": {
+                "installed": "0.5.0",
+                "spec": "^0.5.0",
+                "kind": "registry"
+              },
+              "dshmarket": {
+                "installed": "1.88.4",
+                "spec": "1.88.4",
+                "kind": "registry"
+              }
+            }
+          }
+        },
+        "env": {
+          "node": "v26.14.0",
+          "npm": "12.2.3",
+          "pnpm": "12.28.0"
+        }
+      },
+      "verify": {
+        "dir": "/home/weed/.dsh/updates/reports/verify-20261218-143600",
+        "fails": 0,
+        "warns": 3,
+        "oks": 11,
+        "skips": 0,
+        "errors": [],
+        "warnings": [
+          "global: dsh_backup не покрывает файлы TUI: agent-view-sessions.json, last-run.json, last-used.json, session-index.json, session-mounts.json, workspace-sidebar.json",
+          "global: вне dsh_backup: /home/weed/.dsh/storages",
+          "global: вне dsh_backup: /home/weed/.dsh/.credentials.yaml (только с -s)"
+        ]
+      },
+      "skipped": []
+    }
+  ]
+}

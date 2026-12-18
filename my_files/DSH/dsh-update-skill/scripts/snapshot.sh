@@ -109,13 +109,13 @@ snapshot_verify() {
   [ -f "$dir/manifest.json" ] || die "verify: нет manifest.json в $dir"
   [ -f "$dir/checksums.txt" ] || die "verify: нет checksums.txt в $dir"
   local bad=0
-  if ! sha256_check_from "$dir" "$dir/checksums.txt" >/tmp/dsh-update-sha256.$$ 2>&1; then
-    bad=$(grep -c 'FAILED' /tmp/dsh-update-sha256.$$ 2>/dev/null || printf '1')
-    rm -f /tmp/dsh-update-sha256.$$
+  if ! sha256_check_from "$dir" "$dir/checksums.txt" >/tmp/dsh-update-shasum.$$ 2>&1; then
+    bad=$(grep -c 'FAILED' /tmp/dsh-update-shasum.$$ 2>/dev/null || printf '1')
+    rm -f /tmp/dsh-update-shasum.$$
     err "контрольные суммы не сходятся (файлов с ошибкой: $bad)"
     return 1
   fi
-  rm -f /tmp/dsh-update-sha256.$$
+  rm -f /tmp/dsh-update-shasum.$$
 
   # Пробное восстановление в temp: доказывает, что снимок реально разворачивается.
   local tmp

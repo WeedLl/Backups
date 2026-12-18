@@ -38,7 +38,8 @@ const REPORT_DIR = join(STATE_DIR, 'reports')
 const BACKUP_ROOT = resolve(
   process.env.DSH_UPDATE_BACKUP_ROOT || join(HOME, 'Documents/ForSys/Backup'),
 )
-const DOC_DIR = join(BACKUP_ROOT, 'doc')
+const DOC_ROOT = join(BACKUP_ROOT, 'doc')
+const DOC_DIR = join(DOC_ROOT, 'DSH')
 const TARGET_FILE = join(STATE_DIR, 'doc-target')
 const FILE_NAME = 'dsh-versions.md'
 const LEDGER_NAME = '.dsh-versions.json'
@@ -177,6 +178,16 @@ function dirReady(dir) {
   return isDir(parent) && isWritableDir(parent)
 }
 
+function canCreateDir(dir) {
+  let current = resolve(dir)
+  while (!existsSync(current)) {
+    const parent = dirname(current)
+    if (parent === current) return false
+    current = parent
+  }
+  return isDir(current) && isWritableDir(current)
+}
+
 function readJson(file) {
   return JSON.parse(readFileSync(file, 'utf8'))
 }
@@ -219,13 +230,12 @@ function resolveTarget(explicitDir) {
     return { dir: resolve(fromEnv), source: 'DSH_UPDATE_DOC_DIR', needsChoice: false, candidates: [] }
   }
 
-  if (isDir(DOC_DIR)) {
-    return { dir: DOC_DIR, source: 'Backup/doc', needsChoice: false, candidates: [] }
+  if (isDir(BACKUP_ROOT) && canCreateDir(DOC_DIR)) {
+    return { dir: DOC_DIR, source: 'Backup/doc/DSH', needsChoice: false, candidates: [] }
   }
 
   const saved = readSavedTarget()
-  const savedIsMissingDocChoice = saved !== '' && resolve(saved) === DOC_DIR && !isDir(DOC_DIR)
-  if (saved !== '' && !savedIsMissingDocChoice && dirReady(saved)) {
+  if (saved !== '' && dirReady(saved)) {
     return { dir: saved, source: 'сохранённый выбор', needsChoice: false, candidates: [] }
   }
 
@@ -548,8 +558,10 @@ function tuiPhrase(run) {
 }
 
 function osLabel() {
+  const name =
+    process.platform === 'darwin' ? 'macOS' : process.platform === 'linux' ? 'Linux' : process.platform
   const arch = process.arch === 'x64' ? 'x86_64' : process.arch === 'arm64' ? 'arm64' : process.arch
-  return `Linux ${arch}`
+  return `${name} ${arch}`
 }
 
 function renderNow(after) {
@@ -962,7 +974,7 @@ function commandWrite() {
 
   const target = resolveTarget(OPTS.dir)
   if (target.needsChoice) {
-    process.stderr.write('Нет Backup/doc — выберите, куда писать журнал:\n')
+    process.stderr.write('Нет доступа к Backup/doc/DSH — выберите, куда писать журнал:\n')
     for (const candidate of target.candidates) {
       process.stderr.write(`  • ${candidate.label}: ${candidate.file}\n`)
     }

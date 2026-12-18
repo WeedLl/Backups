@@ -327,6 +327,8 @@ if (loaderWarnings.length > 0) {
   L.push('')
   for (const w of loaderWarnings) L.push(`- [${w.profile}] ${w.line}`)
   L.push('')
+  L.push('Разбор отказов и переименований в плагинах — через встроенный скилл `dsh-upgrade-plugin` (см. `references/risks.md`).')
+  L.push('')
 }
 
 if (skillConflicts.length > 0 || report.skills.invalid.length > 0) {
