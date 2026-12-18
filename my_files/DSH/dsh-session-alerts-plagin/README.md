@@ -1,6 +1,7 @@
 # dsh-session-alerts
 
-Системные уведомления macOS для DSH (0.2.0-rc.2): когда ход агента завершился,
+Системные уведомления macOS для DSH (проверено на 0.3.0-rc.2; контракты
+событий не изменились относительно 0.2.0-rc.2): когда ход агента завершился,
 упал или прерван, когда инструмент просит подтверждение, когда агент задаёт
 вопрос, и когда план ждёт ревью. Host-only cordis-плагин: **все сессии,
 включая фоновые и субагентские** — никаких исключений «только foreground».
@@ -12,8 +13,8 @@
 ## Установка
 
 ```bash
-cd ~/Documents/Ai/DSH/dsh-session-alerts-plagin
-npm install && npm run build && node --test     # сборка + 37 тестов
+cd ~/Documents/ForSys/Backup/my_files/DSH/dsh-session-alerts-plagin
+npm install && npm run build && node --test     # сборка + 39 тестов
 
 dsh plugin --profile tui      add file:$PWD
 dsh plugin --profile web      add file:$PWD
@@ -85,7 +86,7 @@ dsh plugin --profile headless remove dsh-session-alerts
 только текст ответа/вопроса: аргументы инструментов и пути к ключам не
 попадают в уведомления.
 
-**План ждёт ревью.** В 0.2.0-rc.2 отдельного cordis-события «план на ревью»
+**План ждёт ревью.** В проверенных DSH 0.2.0-rc.2 и 0.3.0-rc.2 отдельного cordis-события «план на ревью»
 нет. Стабильный сигнал есть: `dsh-plan-mode` (инструмент `exit_plan_mode`)
 поднимает `user-questions/request` с `questions[0].intent.kind ===
 'plan-review'` — плагин распознаёт именно его. Если `onPlanReview: false`,
@@ -154,7 +155,19 @@ terminal-notifier (не работают на UserNotifications API), поэто
 - Все таймеры чистятся при dispose (`ctx.effect`); обработчики обёрнуты в
   try/catch — сбой в любом из них логируется и не роняет процесс.
 - Типы событий — структурные (`src/events.ts`), без импортов dsh-пакетов;
-  сверены с `.d.ts` установленного DSH 0.2.0-rc.2.
+  сверены с `.d.ts` DSH 0.2.0-rc.2 и повторно с 0.3.0-rc.2.
+
+## Совместимость
+
+- Проверено на DSH 0.3.0-rc.2 и TUI 0.21.3 (18.12.2026): 39/39 тестов;
+  `session/event`, `approval/request`, `user-questions/request`,
+  `session/flush`, `session/disposed`, `TurnEndReason` и
+  `SessionHeader.origin`/`delegationDepth` в ядре не изменились.
+- Peer-диапазоны `@deepseek-ai/cordis ^4.0.5` и
+  `@deepseek-ai/schemastery ^3.18.5` принимают входящие в 0.3.0-rc.2
+  версии `4.2.0` и `3.20.0`.
+- Плагин не объявляет `engines.dsh`, поэтому загружается на любой версии
+  ядра; при желании диапазон совместимости можно закрепить явно.
 
 ### TUI: выключите taskNotifications
 
