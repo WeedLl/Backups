@@ -15,3 +15,10 @@ font_family = "JetBrainsMono Nerd Font"
 
 [theme]
 builtin = "Gruvbox"
+
+# Кастомный шаблон niri: tab-indicator отдельным цветом, чтобы не сливался с рамкой.
+[theme.templates.user.niri_custom]
+index = 100
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/niri.kdl"
+output_path = "$XDG_CONFIG_HOME/niri/noctalia.kdl"
+post_hook = "niri msg action load-config-file"

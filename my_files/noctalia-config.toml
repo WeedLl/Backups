@@ -1,9 +1,10 @@
 # Снимок конфигурации Noctalia — GUI-экспорт «Объединённая пользовательская
-# конфигурация», снят 2026-11-29.
+# конфигурация», снят 2026-12-22.
 #
 # Это НЕ активный конфиг: файл лежит в my_files, Noctalia его не загружает.
 # Живые слои:
 #   ~/.config/noctalia/config.toml          — ручной переносимый слой (грузится первым);
+#   ~/.config/noctalia/templates/niri.kdl   — кастомный шаблон niri (не *.toml, слоем не грузится);
 #   ~/.local/state/noctalia/settings.toml   — настройки GUI (грузятся последними,
 #                                             перекрывают config.toml).
 # В снимке есть машинные значения (путь обоев, монитор HDMI-A-1) — при переносе
@@ -12,8 +13,20 @@
 [bar.default]
 background_opacity = 0.5199999883770943
 capsule_border_width = 1.5
-capsule_group = []
 capsule_thickness = 0.699999988079071
+end = [
+    "media",
+    "tray",
+    "notifications",
+    "clipboard",
+    "network",
+    "volume",
+    "brightness",
+    "bluetooth",
+    "battery",
+    "control-center",
+    "session"
+]
 margin_edge = 1
 margin_ends = 120
 padding = 20
@@ -116,6 +129,12 @@ wallpaper_scheme = "muted"
     [theme.templates]
     builtin_ids = [ "niri" ]
 
+        [theme.templates.user.niri_custom]
+        index = 100
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/niri.kdl"
+        output_path = "$XDG_CONFIG_HOME/niri/noctalia.kdl"
+        post_hook = "niri msg action load-config-file"
+
 [wallpaper.default]
 path = "/home/weed/Pictures/boat-city-cityscape-anime-water-building-798158-wallhere.com.jpg"
 
@@ -139,6 +158,9 @@ theme_mode = "dark"
 
 [widget.launcher]
 enabled = false
+
+[widget.media]
+hide_when_no_media = true
 
 [widget.workspaces]
 hide_when_empty = true
