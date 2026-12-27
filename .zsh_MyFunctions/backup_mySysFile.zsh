@@ -26,6 +26,7 @@ backup_mySysFile — обновить бэкап
   tmux          - .config/tmux/tmux.conf
   treemd        - .config/treemd/config.toml
   mpv           - .config/mpv/ (mpv.conf + input.conf; vim-навигация)
+  handy         - .local/share/com.pais.handy/settings_store.json (настройки Handy; могут быть API-ключи — не коммитить)
   niri          - .config/niri/ (в cfg/display.kdl — машинные output/mode/scale)
   noctalia      - .config/noctalia/config.toml (ручной переносимый слой; остальные *.toml в каталоге — активные слои)
   noctalia-state - .local/state/noctalia/settings.toml (настройки GUI; перекрывают config.toml; storage.key — секрет)
@@ -77,6 +78,7 @@ EOF
 		tmux "~/.config/tmux/tmux.conf:$dest/.config/tmux/tmux.conf"
 		treemd "~/.config/treemd/config.toml:$dest/.config/treemd/config.toml"
 		mpv "~/.config/mpv/:$dest/.config/mpv"
+		handy "~/.local/share/com.pais.handy/settings_store.json:$dest/.local/share/com.pais.handy/settings_store.json"
 		niri "~/.config/niri/:$dest/.config/niri"
 		noctalia "~/.config/noctalia/:$dest/.config/noctalia"
 		noctalia-state "~/.local/state/noctalia/settings.toml:$dest/.local/state/noctalia/settings.toml"
@@ -86,7 +88,7 @@ EOF
 	)
 
 	if [[ $# -eq 0 ]]; then
-		echo "Использование: backup_mySysFile [bash|zsh|vim|nvim|ideavim|psql|git|pgcli|ultisnips|omz|btop|kitty|alacritty|yazi|tmux|treemd|mpv|niri|noctalia|noctalia-state|mimeapps|xdg|xdg-locale|all]"
+		echo "Использование: backup_mySysFile [bash|zsh|vim|nvim|ideavim|psql|git|pgcli|ultisnips|omz|btop|kitty|alacritty|yazi|tmux|treemd|mpv|handy|niri|noctalia|noctalia-state|mimeapps|xdg|xdg-locale|all]"
 		return 1
 	fi
 

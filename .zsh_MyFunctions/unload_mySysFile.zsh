@@ -25,6 +25,7 @@ unload_mySysFile — восстановить конфиги из бэкапа
   tmux          - .config/tmux/tmux.conf
   treemd        - .config/treemd/config.toml
   mpv           - .config/mpv/ (mpv.conf + input.conf; vim-навигация)
+  handy         - .local/share/com.pais.handy/settings_store.json (настройки Handy; могут быть API-ключи — не коммитить)
   niri          - .config/niri/ (в cfg/display.kdl — машинные output/mode/scale)
   noctalia      - .config/noctalia/config.toml (ручной переносимый слой; остальные *.toml в каталоге — активные слои)
   noctalia-state - .local/state/noctalia/settings.toml (настройки GUI; перекрывают config.toml; storage.key — секрет)
@@ -79,6 +80,7 @@ EOF
 		tmux "$src/.config/tmux/tmux.conf:~/.config/tmux/tmux.conf"
 		treemd "$src/.config/treemd/config.toml:~/.config/treemd/config.toml"
 		mpv "$src/.config/mpv/:~/.config/mpv"
+		handy "$src/.local/share/com.pais.handy/settings_store.json:~/.local/share/com.pais.handy/settings_store.json"
 		niri "$src/.config/niri/:~/.config/niri"
 		noctalia "$src/.config/noctalia/:~/.config/noctalia"
 		noctalia-state "$src/.local/state/noctalia/settings.toml:~/.local/state/noctalia/settings.toml"
@@ -88,7 +90,7 @@ EOF
 	)
 
 	if [[ $# -eq 0 ]]; then
-		echo "Использование: unload_mySysFile [bash|zsh|vim|nvim|ideavim|psql|git|pgcli|ultisnips|omz|btop|kitty|alacritty|yazi|tmux|treemd|mpv|niri|noctalia|noctalia-state|mimeapps|xdg|xdg-locale|all]"
+		echo "Использование: unload_mySysFile [bash|zsh|vim|nvim|ideavim|psql|git|pgcli|ultisnips|omz|btop|kitty|alacritty|yazi|tmux|treemd|mpv|handy|niri|noctalia|noctalia-state|mimeapps|xdg|xdg-locale|all]"
 		return 1
 	fi
 

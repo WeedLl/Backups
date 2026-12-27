@@ -28,6 +28,7 @@ _DiffBackupUnload() {
 		tmux
 		treemd
 		mpv
+		handy
 		niri
 		noctalia
 		noctalia-state

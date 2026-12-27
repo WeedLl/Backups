@@ -11,6 +11,7 @@ binds {
     // ─── Applications ───
     Mod+Return                          hotkey-overlay-title="Open Terminal: kitty" { spawn "kitty"; }
     Mod+B                               hotkey-overlay-title="Open Browser: Zen" { spawn "zen-browser"; }
+    ALT+Space                           hotkey-overlay-title="Handy: транскрибация" { spawn "handy" "--toggle-transcription"; }
 
     // --- Noctalia ---
     Mod+Shift+V                         hotkey-overlay-title="Clipboard: noctalia clipboard" { spawn-sh "noctalia msg panel-toggle clipboard"; }
