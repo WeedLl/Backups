@@ -19,8 +19,8 @@ desc = "Previous completion item"
 # Send selected files: print (macOS CUPS lp) / LocalSend (brew install localsend-cli)
 [[mgr.prepend_keymap]]
 on = ["g", "p"]
-run = "shell --block -- lp %s"
-desc = "Print selected files (lp)"
+run = "shell --block -- lp -o print-color-mode=color %s"
+desc = "Print selected files (lp, color)"
 
 [[mgr.prepend_keymap]]
 on = ["g", "s"]
