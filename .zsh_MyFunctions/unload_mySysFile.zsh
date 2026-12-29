@@ -13,7 +13,6 @@ unload_mySysFile — восстановить конфиги из бэкапа
   nvim          - .config/nvim/
   ideavim       - .ideavimrc
   git           - .gitconfig
-  mycli         - .config/mycli/.myclirc
   btop          - .config/btop/btop.conf
   kitty         - .config/kitty/
   yazi          - .config/yazi/
@@ -41,7 +40,6 @@ EOF
 		nvim "$src/.config/nvim/:~/.config/nvim"
 		ideavim "$src/.ideavimrc:~/.ideavimrc"
 		git "$src/.gitconfig:~/.gitconfig"
-		mycli "$src/.config/mycli/.myclirc:~/.config/mycli/.myclirc"
 		ultisnips "$src/.vim/UltiSnips/:~/.vim/UltiSnips"
 		omz "$src/.oh-my-zsh/custom/:~/.oh-my-zsh/custom"
 		btop "$src/.config/btop/btop.conf:~/.config/btop/btop.conf"

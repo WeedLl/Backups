@@ -4,3 +4,25 @@
 on = ["g", "c"]
 run = "plugin git-files"
 desc = "Show Git file changes"
+
+# Completion menu: Ctrl+J / Ctrl+K like j/k
+[[cmp.prepend_keymap]]
+on = "<C-j>"
+run = "arrow next"
+desc = "Next completion item"
+
+[[cmp.prepend_keymap]]
+on = "<C-k>"
+run = "arrow prev"
+desc = "Previous completion item"
+
+# Send selected files: print (macOS CUPS lp) / LocalSend (brew install localsend-cli)
+[[mgr.prepend_keymap]]
+on = ["g", "p"]
+run = "shell --block -- lp %s"
+desc = "Print selected files (lp)"
+
+[[mgr.prepend_keymap]]
+on = ["g", "s"]
+run = "shell --block -- localsend-cli send %s"
+desc = "Send selected files via LocalSend"

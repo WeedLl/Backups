@@ -16,7 +16,6 @@ _DiffBackupUnload() {
 		nvim
 		git
 		ideavim
-		mycli
 		btop
 		kitty
 		yazi

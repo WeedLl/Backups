@@ -14,7 +14,6 @@ backup_mySysFile — обновить бэкапа
   nvim          - .config/nvim/
   ideavim       - .ideavimrc
   git           - .gitconfig
-  mycli         - .config/mycli/.myclirc
   btop          - .config/btop/btop.conf
   kitty         - .config/kitty/
   yazi          - .config/yazi/
@@ -39,7 +38,6 @@ EOF
 		nvim "~/.config/nvim/:$dest/.config/nvim"
 		ideavim "~/.ideavimrc:$dest/.ideavimrc"
 		git "~/.gitconfig:$dest/.gitconfig"
-		mycli "~/.config/mycli/.myclirc:$dest/.config/mycli/.myclirc"
 		ultisnips "~/.vim/UltiSnips/:$dest/.vim/UltiSnips"
 		omz "~/.oh-my-zsh/custom/:$dest/.oh-my-zsh/custom"
 		btop "~/.config/btop/btop.conf:$dest/.config/btop/btop.conf"
