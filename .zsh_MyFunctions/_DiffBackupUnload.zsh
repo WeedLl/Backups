@@ -14,19 +14,12 @@ _DiffBackupUnload() {
 		ultisnips
 		vim
 		nvim
-		neovide
 		git
-		lazygit
 		ideavim
-		psql
-		pgcli
 		mycli
 		btop
 		kitty
-		alacritty
 		yazi
-		tmux
-		aerospace
 		treemd
 	)
 

@@ -20,7 +20,7 @@
 --     в английской раскладке Ctrl-C InsertLeave не вызывает — так
 --     задумано в Vim;
 --   * command-line и terminal mode;
---   * FocusLost/FocusGained (в tmux нужен `set -g focus-events on`);
+--   * FocusLost/FocusGained;
 --   * prompt-буферы (Snacks picker/input) принудительно английские,
 --     чтобы y/n и команды не превращались в кириллицу;
 --   * хранение раскладки per-buffer, чтобы языки не «протекали»

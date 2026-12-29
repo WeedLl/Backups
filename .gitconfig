@@ -10,7 +10,6 @@
 #Название своего варианта
 	tool = shvimdiff
 [difftool "shvimdiff"]
-#Сделал "кастомный" vimdiff - казал жеский путь к vimdiff MacVim, так как обычный не дружил с UltiSnips
 	cmd = sh -c \"/opt/homebrew/bin/nvim -d \\\"$LOCAL\\\" \\\"$REMOTE\\\"\"
 [merge]
     tool = nvim
@@ -18,13 +17,10 @@
     cmd = nvim -d "$LOCAL" "$BASE" "$REMOTE" "$MERGED"
     trustExitCode = true
 
-# gruvbox dark — цвета git для lazygit
-# lazygit не красит диффы сам: он показывает вывод `git diff --color=always`.
 # Поэтому цвета диффов/декораций задаются в git. Подключается одной строкой
 # в ~/.gitconfig:  [include]  path = ~/.config/git/gruvbox-colors.inc
 
 
-# >>> lazygit gruvbox (managed by apply-variant.sh) >>>
 [color "diff"]
 	meta = "#4fd2b4"
 	frag = "#ea7fa4"
@@ -51,4 +47,3 @@
 	added = "#8fdc72"
 	changed = "#ffc93f"
 	untracked = "#4fd2b4"
-# <<< lazygit gruvbox <<<

@@ -100,10 +100,6 @@ if [[ -d "$HOME/.zsh_MyFunctions" ]]; then
 		source "$f"
 	done
 fi
-##Рекомендации HomeBrew для PostgreSQL после установки
-if [[ ":$PATH:" != *":/opt/homebrew/opt/postgresql@15/bin:"* ]] && [[ -d "/opt/homebrew/opt/postgresql@15/bin" ]]; then
-	export PATH="/opt/homebrew/opt/postgresql@15/bin:$PATH"
-fi
 #Global VENV - Python, который должен везде использоваться и его pip
 if [[ ":$PATH:" != *":$HOME/.global_venv/bin:"* ]] && [[ -d "$HOME/.global_venv/bin" ]]; then
 	export PATH="$HOME/.global_venv/bin:$PATH"
@@ -123,8 +119,6 @@ source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 ## Для приоритетности добавленных в начало PATH или FPATH
 ## Уже без проверки. Это необходимо, чтобы при повторных source .zshrc произвольно не менялся порядок.
 eval "$(zoxide init zsh)"
-##Рекомендации HomeBrew для PostgreSQL после установки
-export PATH="/opt/homebrew/opt/postgresql@15/bin:$PATH"
 #Global VENV - Python, который должен везде использоваться и его pip
 export PATH="$HOME/.global_venv/bin:$PATH"
 #!!!! ДЛЯ КОРРЕКТНОЙ РАБОТЫ FZF-TAB И КОМПЛИТА С BREW !!!!
@@ -143,7 +137,7 @@ export FPATH="$HOME/.zsh_MyFunctions:$FPATH"
 # if [[ -n $SSH_CONNECTION ]]; then
 #   export EDITOR='vim'
 # else
-#   export EDITOR='mvim'
+#   export EDITOR='nvim'
 # fi
 
 # Compilation flags
@@ -162,11 +156,6 @@ export FPATH="$HOME/.zsh_MyFunctions:$FPATH"
 #Необходимо для приложений, поддерживающих кастомное расположение конфигов, когда дефолтное не в .config
 export XDG_CONFIG_HOME="$HOME/.config"
 
-export LDFLAGS="-L/opt/homebrew/opt/postgresql@15/lib" #For compilers to find postgresql@15 you may need to set:
-export CPPFLAGS="-I/opt/homebrew/opt/postgresql@15/include"
-
-export PSQLRC="$HOME/.config/psql/.psqlrc"
-export PSQL_EDITOR="/opt/homebrew/bin/nvim"
 export EDITOR="/opt/homebrew/bin/nvim"
 
 #_______________________________________________ SysVAR ____________________________________________
@@ -181,14 +170,9 @@ alias Dbackup='cd ~/Documents/ForSys/Backup'
 ## Vim and nVim
 #Vim
 alias default_vim='/usr/bin/vim'
-alias vim='/Applications/MacVim.app/Contents/MacOS/Vim'
-alias mvim='open -a /Applications/MacVim.app'
-#alias vimdiff="/Applications/MacVim.app/Contents/bin/vimdiff"
-alias vimtutor="/Applications/MacVim.app/Contents/bin/vimtutor"
 #nVim
 alias v='/opt/homebrew/bin/nvim'
 alias vimdiff='nvim -d'
-alias mnv='/opt/homebrew/bin/neovide'
 
 ## FZF
 alias fopen='open $(fzf)'
@@ -198,11 +182,6 @@ alias nopen='open "$(PWD)"'
 alias glol='git log --pretty=format:"%h %an %ad %s" --name-only --graph'
 alias glog='git log --graph'
 alias gbranch='git log --oneline --graph --decorate --all'
-#LazyGit
-alias lg='lazygit'
-
-## PGCLI
-alias psqlc=pgcli
 
 ### Пока не знаю как назвать
 #LSDeluxe
@@ -225,7 +204,6 @@ VI_MODE_SET_CURSOR=true
 MODE_INDICATOR="%F{red}--NORMAL--%f "
 INSERT_MODE_INDICATOR="%F{green}--INSERT--%f "
 
-# tmux prefix C-q = XON/XOFF: отключаем flow control, иначе вывод замирает.
 [[ -t 0 ]] && stty intr undef
 [[ -t 0 ]] && stty -ixon
 # Ctrl+C → Normal

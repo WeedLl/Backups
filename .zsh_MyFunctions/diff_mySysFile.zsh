@@ -3,8 +3,6 @@
 #diff_bzvp zsh git          # проверить только zsh и git
 #diff_bzvp diff             # проверить всё + vimdiff для отличающихся
 #diff_bzvp diff zsh vim     # vimdiff только для zsh и vim (если они отличаются)
-#Пришлось принудительно прописать путь к vimdiff из MacVim, ибо была ошибка UltiSnipps как в git difftool.
-
 diff_mySysFile() {
 	if [[ "$1" == "-h" || "$1" == "--help" ]]; then
 		command cat <<EOF
@@ -19,24 +17,17 @@ diff_mySysFile — сравнить текущие файлы с бэкапом.
   ultisnips     - .vim/UltiSnips/
   vim           - .vimrc
   nvim          - .config/nvim/
-  neovide       - .config/neovide/config.toml
   ideavim       - .ideavimrc
   git           - .gitconfig
-  lazygit       - .config/lazygit/config.yml
-  psql          - .config/psql/.psqlrc
-  pgcli         - .config/pgcli/config
   mycli         - .config/mycli/.myclirc
   btop          - .config/btop/btop.conf
   kitty         - .config/kitty/
-  alacritty     - .config/alacritty/
   yazi          - .config/yazi/
-  tmux          - .config/tmux/tmux.conf
-  aerospace     - .config/aerospace/aerospace.toml
   treemd        - .config/treemd/config.toml
 
 
 Пример:
-  diff_mySysFile zsh bash or diff_mySysFile diff (=all) or diff_mySysFile psql omz
+  diff_mySysFile zsh bash or diff_mySysFile diff (=all) or diff_mySysFile omz
 EOF
 		return 0
 	fi
@@ -70,21 +61,14 @@ EOF
 		zshf "~/.zsh_MyFunctions:$dest/.zsh_MyFunctions"
 		vim "~/.vimrc:$dest/.vimrc"
 		nvim "~/.config/nvim:$dest/.config/nvim"
-		neovide "~/.config/neovide/config.toml:$dest/.config/neovide/config.toml"
 		ideavim "~/.ideavimrc:$dest/.ideavimrc"
 		git "~/.gitconfig:$dest/.gitconfig"
-		lazygit "~/.config/lazygit/config.yml:$dest/.config/lazygit/config.yml"
-		psql "~/.config/psql/.psqlrc:$dest/.config/psql/.psqlrc"
-		pgcli "~/.config/pgcli/config:$dest/.config/pgcli/config"
 		mycli "~/.config/mycli/.myclirc:$dest/.config/mycli/.myclirc"
 		ultisnips "~/.vim/UltiSnips:$dest/.vim/UltiSnips"
 		omz "~/.oh-my-zsh/custom:$dest/.oh-my-zsh/custom"
 		btop "~/.config/btop/btop.conf:$dest/.config/btop/btop.conf"
 		kitty "~/.config/kitty:$dest/.config/kitty"
-		alacritty "~/.config/alacritty:$dest/.config/alacritty"
 		yazi "~/.config/yazi:$dest/.config/yazi"
-		tmux "~/.config/tmux/tmux.conf:$dest/.config/tmux/tmux.conf"
-		aerospace "~/.config/aerospace/aerospace.toml:$dest/.config/aerospace/aerospace.toml"
 		treemd "~/.config/treemd/config.toml:$dest/.config/treemd/config.toml"
 	)
 	typeset -A diff_details

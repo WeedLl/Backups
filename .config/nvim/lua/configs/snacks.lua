@@ -13,7 +13,6 @@ Snacks.setup({
 	dashboard = { enabled = false },
 	explorer = { enabled = false },
 	input = { enabled = false },
-	lazygit = { enabled = false },
 })
 
 local map = vim.keymap.set
